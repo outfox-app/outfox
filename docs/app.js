@@ -73,7 +73,13 @@ async function loadDataset() {
   } else {
     el.datasetBadge.textContent = `Updated ${state.dataset.updated_at || ""}`;
   }
-
+  
+const footerP = document.querySelector(".app-footer p");
+  if (footerP && !state.dataset.is_starter_seed) {
+    footerP.innerHTML =
+      'OutFox runs entirely in your browser. Political data auto-refreshed from <a href="https://www.fec.gov/" target="_blank" rel="noopener">OpenFEC</a> &amp; <a href="https://github.com/WhoAdvertisesOn/WhoAdvertisesOn" target="_blank" rel="noopener">WhoAdvertisesOn</a> (ODbL); product lookups via Open Food/Beauty/Products Facts (ODbL) &amp; openFDA.';
+  }
+  
   state.brandIndex = [];
   for (const company of state.dataset.companies) {
     for (const b of company.brands) {
