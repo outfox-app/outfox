@@ -29,7 +29,6 @@ const el = {
   datasetBadge: document.getElementById("dataset-badge"),
   searchInput: document.getElementById("search-input"),
   searchResults: document.getElementById("search-results"),
-  demoChips: document.getElementById("demo-chips"),
   barcodeVideo: document.getElementById("barcode-video"),
   barcodeGuide: document.getElementById("barcode-guide"),
   barcodePausedOverlay: document.getElementById("barcode-paused-overlay"),
@@ -61,7 +60,6 @@ async function init() {
   await loadDataset();
   await detectWebGPU();
   wireEvents();
-  renderDemoChips();
   renderRecent();
 }
 
@@ -71,7 +69,7 @@ async function loadDataset() {
   state.dataset = await res.json();
 
   if (state.dataset.is_starter_seed) {
-    el.datasetBadge.textContent = "Starter Seed Data";
+    el.datasetBadge.textContent = "Beta - limited dataset";
   } else {
     el.datasetBadge.textContent = `Updated ${state.dataset.updated_at || ""}`;
   }
@@ -100,7 +98,7 @@ async function detectWebGPU() {
   if (!("gpu" in navigator)) {
     el.visionSupportNote.classList.remove("hidden");
     el.visionSupportNote.innerHTML =
-      "<strong>On-device AI not available on this browser.</strong> WebGPU is required (Safari 26+ on iOS or modern Chrome). Use <strong>Scan Barcode</strong> or enter a brand below.";
+      "<strong>On-device AI not available on this browser.</strong> WebGPU is required (Safari 26+ on iOS or modern Chrome). Use <strong>Scan Barcode</strong> or enter manually below.";
     return;
   }
   try {
@@ -112,7 +110,7 @@ async function detectWebGPU() {
   } catch {
     el.visionSupportNote.classList.remove("hidden");
     el.visionSupportNote.innerHTML =
-      "<strong>WebGPU adapter unavailable.</strong> Use <strong>Scan Barcode</strong> or enter a brand below.";
+      "<strong>WebGPU adapter unavailable.</strong> Use <strong>Scan Barcode</strong> or enter manually below.";
   }
 }
 
@@ -505,7 +503,7 @@ function onSearchInput() {
       <button class="search-item" id="search-upc-btn">
         <div>
           <strong>Look up UPC ${escapeHtml(q)}</strong>
-          <div class="search-item-meta">Search Open Food Facts</div>
+          <div class="search-item-meta">Search grocery, drugstore &amp; OTC databases</div>
         </div>
         <span class="dot neutral"></span>
       </button>`;
@@ -589,7 +587,7 @@ function findMatches(query, limit = 5) {
 }
 
 /* ============================================================
-   BARCODE SCANNING (AUTO-START & AUTO-STOP ON DETECT)
+   BARCODE SCANNING (FOOD + TOILETRIES + HOUSEHOLD + OTC MEDS)
    ============================================================ */
 async function startBarcodeScanner() {
   if (state.barcodeStream) return;
@@ -653,38 +651,118 @@ async function scanBarcodeLoop() {
   }
 }
 
-async function lookupBarcode(code) {
-  const cleanCode = code.replace(/\D/g, "");
-  el.barcodeStatus.textContent = `Looking up UPC ${cleanCode} on Open Food Facts...`;
+async function lookupOpenFactsEndpoint(host, label, cleanCode) {
   try {
     const res = await fetch(
-      `https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(cleanCode)}.json?fields=product_name,brands,categories_tags`
+      `https://${host}/api/v2/product/${encodeURIComponent(cleanCode)}.json?fields=product_name,brands,categories_tags`
     );
+    if (!res.ok) return null;
     const data = await res.json();
-    if (data.status !== 1 || !data.product) {
-      el.barcodeStatus.textContent = `UPC ${cleanCode} not found in Open Food Facts.`;
-      showUnmappedResult(`UPC ${cleanCode}`, "Not found in Open Food Facts");
-      return;
-    }
+    if (data.status !== 1 || !data.product) return null;
 
     const brandStr = (data.product.brands || "").split(",")[0].trim();
     const productName = data.product.product_name || brandStr || cleanCode;
-    el.barcodeStatus.textContent = `Detected: ${productName}`;
-
-    const matches = findMatches(brandStr || productName, 3);
-    if (matches.length > 0 && matches[0].score >= 0.72) {
-      const m = matches[0].entry;
-      const detectedCats = inferCategoriesFromOFF(data.product.categories_tags, m.categories);
-      showCompanyResult(productName, m.company, detectedCats, `UPC ${cleanCode}`);
-    } else {
-      showUnmappedResult(brandStr || productName, `Scanned via Open Food Facts (UPC ${cleanCode})`);
-    }
-  } catch (err) {
-    el.barcodeStatus.textContent = `Lookup failed: ${err.message}`;
+    return {
+      source: label,
+      brandStr,
+      productName,
+      categoriesTags: data.product.categories_tags || [],
+    };
+  } catch {
+    return null;
   }
 }
 
-function inferCategoriesFromOFF(tags = [], fallback = []) {
+async function lookupOpenFdaOtc(cleanCode) {
+  // US OTC drug UPC-A (12 digits starting with 3) or EAN-13 (starting with 03) embeds a 10-digit NDC
+  let ndc10 = null;
+  if (cleanCode.length === 12 && cleanCode.startsWith("3")) {
+    ndc10 = cleanCode.slice(1, 11);
+  } else if (cleanCode.length === 13 && cleanCode.startsWith("03")) {
+    ndc10 = cleanCode.slice(2, 12);
+  }
+  if (!ndc10) return null;
+
+  const candidates = [
+    `${ndc10.slice(0, 4)}-${ndc10.slice(4, 8)}-${ndc10.slice(8, 10)}`,
+    `${ndc10.slice(0, 5)}-${ndc10.slice(5, 8)}-${ndc10.slice(8, 10)}`,
+    `${ndc10.slice(0, 5)}-${ndc10.slice(5, 9)}-${ndc10.slice(9, 10)}`,
+  ];
+  const query = candidates.map((c) => `packaging.package_ndc:"${c}"`).join("+OR+");
+
+  try {
+    const res = await fetch(
+      `https://api.fda.gov/drug/ndc.json?search=${query}&limit=1`
+    );
+    if (!res.ok) return null;
+    const data = await res.json();
+    const item = data.results?.[0];
+    if (!item) return null;
+
+    return {
+      source: "openFDA OTC",
+      brandStr: item.labeler_name || item.brand_name || "",
+      productName: item.brand_name || item.generic_name || cleanCode,
+      categoriesTags: ["otc-medicine", ...(item.pharm_class || [])],
+    };
+  } catch {
+    return null;
+  }
+}
+
+async function lookupBarcode(code) {
+  const cleanCode = code.replace(/\D/g, "");
+  el.barcodeStatus.textContent = `Looking up UPC ${cleanCode}...`;
+
+  let found = null;
+
+  // Check openFDA first for US OTC medicine UPCs (prefix 3 / 03)
+  if (
+    (cleanCode.length === 12 && cleanCode.startsWith("3")) ||
+    (cleanCode.length === 13 && cleanCode.startsWith("03"))
+  ) {
+    found = await lookupOpenFdaOtc(cleanCode);
+  }
+
+  // Cascade across Open Food Facts, Open Beauty Facts (toiletries), and Open Products Facts
+  if (!found) {
+    const endpoints = [
+      ["world.openfoodfacts.org", "Open Food Facts"],
+      ["world.openbeautyfacts.org", "Open Beauty Facts"],
+      ["world.openproductsfacts.org", "Open Products Facts"],
+    ];
+    for (const [host, label] of endpoints) {
+      found = await lookupOpenFactsEndpoint(host, label, cleanCode);
+      if (found) break;
+    }
+  }
+
+  if (!found) {
+    el.barcodeStatus.textContent = `UPC ${cleanCode} not found in public product databases.`;
+    showUnmappedResult(`UPC ${cleanCode}`, "Not found in public barcode databases");
+    return;
+  }
+
+  el.barcodeStatus.textContent = `Detected (${found.source}): ${found.productName}`;
+
+  const matches =
+    findMatches(found.brandStr, 3).length > 0
+      ? findMatches(found.brandStr, 3)
+      : findMatches(found.productName, 3);
+
+  if (matches.length > 0 && matches[0].score >= 0.72) {
+    const m = matches[0].entry;
+    const detectedCats = inferCategories(found.categoriesTags, m.categories);
+    showCompanyResult(found.productName, m.company, detectedCats, `UPC ${cleanCode}`);
+  } else {
+    const label = found.brandStr
+      ? `${found.productName} (${found.brandStr})`
+      : found.productName;
+    showUnmappedResult(label, `Scanned via ${found.source} · UPC ${cleanCode}`);
+  }
+}
+
+function inferCategories(tags = [], fallback = []) {
   const joined = (tags || []).join(" ").toLowerCase();
   const map = [
     ["chips", ["chip", "tortilla", "snack"]],
@@ -697,6 +775,9 @@ function inferCategoriesFromOFF(tags = [], fallback = []) {
     ["coffee", ["coffee", "espresso"]],
     ["chocolate", ["chocolate", "candy"]],
     ["soup", ["soup", "broth"]],
+    ["otc-medicine", ["otc-medicine", "analgesic", "nsaid", "antihistamine", "cough", "cold"]],
+    ["personal-care", ["shampoo", "soap", "deodorant", "lotion", "toothpaste", "body-wash"]],
+    ["household", ["detergent", "cleaner", "paper-towel", "tissue", "dish"]],
   ];
   for (const [cat, words] of map) {
     if (words.some((w) => joined.includes(w))) return [cat];
@@ -863,21 +944,8 @@ function renderVisionCandidates(matches) {
 }
 
 /* ============================================================
-   DEMO CHIPS, RECENT SCANS & HELPERS
+   RECENT SCANS & HELPERS
    ============================================================ */
-function renderDemoChips() {
-  const samples = ["Doritos", "Cheerios", "Coca-Cola", "Ben & Jerry's", "Oatly", "Newman's Own"];
-  el.demoChips.innerHTML = samples
-    .map((name) => `<button class="chip" data-demo="${escapeHtml(name)}">${escapeHtml(name)}</button>`)
-    .join("");
-  el.demoChips.querySelectorAll(".chip").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const m = findMatches(btn.dataset.demo, 1)[0];
-      if (m) showCompanyResult(m.entry.brandName, m.entry.company, m.entry.categories);
-    });
-  });
-}
-
 function addRecent(item) {
   state.recentScans = [
     item,
