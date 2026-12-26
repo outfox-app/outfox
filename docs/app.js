@@ -6,7 +6,7 @@ const FOX_RECENCY_DAYS = 365;
 const state = {
   dataset: null,
   brandIndex: [],
-  activeMode: "search",
+  activeMode: null,
   barcodeStream: null,
   barcodeLoopActive: false,
   barcodeDetector: null,
@@ -20,9 +20,9 @@ const state = {
 };
 
 const el = {
-  tabs: document.querySelectorAll(".tab-btn"),
+  btnModeBarcode: document.getElementById("btn-mode-barcode"),
+  btnModeVision: document.getElementById("btn-mode-vision"),
   panels: {
-    search: document.getElementById("panel-search"),
     barcode: document.getElementById("panel-barcode"),
     vision: document.getElementById("panel-vision"),
   },
@@ -31,20 +31,21 @@ const el = {
   searchResults: document.getElementById("search-results"),
   demoChips: document.getElementById("demo-chips"),
   barcodeVideo: document.getElementById("barcode-video"),
-  btnStartBarcode: document.getElementById("btn-start-barcode"),
-  btnStopBarcode: document.getElementById("btn-stop-barcode"),
+  barcodeGuide: document.getElementById("barcode-guide"),
+  barcodePausedOverlay: document.getElementById("barcode-paused-overlay"),
+  barcodePausedText: document.getElementById("barcode-paused-text"),
   barcodeStatus: document.getElementById("barcode-status"),
-  manualUpcInput: document.getElementById("manual-upc-input"),
-  btnLookupUpc: document.getElementById("btn-lookup-upc"),
+  visionVideo: document.getElementById("vision-video"),
+  visionReticle: document.getElementById("vision-reticle"),
+  visionPausedOverlay: document.getElementById("vision-paused-overlay"),
+  visionPausedText: document.getElementById("vision-paused-text"),
   visionSupportNote: document.getElementById("vision-support-note"),
   visionDownloadCard: document.getElementById("vision-download-card"),
   btnLoadVlm: document.getElementById("btn-load-vlm"),
   vlmProgressWrap: document.getElementById("vlm-progress-wrap"),
   vlmProgressBar: document.getElementById("vlm-progress-bar"),
   vlmProgressText: document.getElementById("vlm-progress-text"),
-  visionCameraCard: document.getElementById("vision-camera-card"),
-  visionVideo: document.getElementById("vision-video"),
-  btnStartVisionCam: document.getElementById("btn-start-vision-cam"),
+  visionActionRow: document.getElementById("vision-action-row"),
   btnSnapVision: document.getElementById("btn-snap-vision"),
   visionStatus: document.getElementById("vision-status"),
   visionCandidates: document.getElementById("vision-candidates"),
@@ -97,10 +98,9 @@ async function loadDataset() {
 
 async function detectWebGPU() {
   if (!("gpu" in navigator)) {
-    el.visionDownloadCard.classList.add("hidden");
     el.visionSupportNote.classList.remove("hidden");
     el.visionSupportNote.innerHTML =
-      "<strong>On-device AI not available on this browser.</strong> WebGPU is required (Safari 26+ on iOS or modern Chrome). Use <strong>Barcode</strong> or <strong>Search</strong> instead.";
+      "<strong>On-device AI not available on this browser.</strong> WebGPU is required (Safari 26+ on iOS or modern Chrome). Use <strong>Scan Barcode</strong> or enter a brand below.";
     return;
   }
   try {
@@ -108,29 +108,25 @@ async function detectWebGPU() {
     if (!adapter) throw new Error("No WebGPU adapter");
     state.hasWebGPU = true;
     state.hasShaderF16 = adapter.features.has("shader-f16");
+    el.visionDownloadCard.classList.remove("hidden");
   } catch {
-    el.visionDownloadCard.classList.add("hidden");
     el.visionSupportNote.classList.remove("hidden");
     el.visionSupportNote.innerHTML =
-      "<strong>WebGPU adapter unavailable.</strong> Use <strong>Barcode</strong> or <strong>Search</strong> on this device.";
+      "<strong>WebGPU adapter unavailable.</strong> Use <strong>Scan Barcode</strong> or enter a brand below.";
   }
 }
 
 function wireEvents() {
-  el.tabs.forEach((btn) => {
-    btn.addEventListener("click", () => switchMode(btn.dataset.mode));
-  });
+  el.btnModeBarcode.addEventListener("click", () => activateMode("barcode"));
+  el.btnModeVision.addEventListener("click", () => activateMode("vision"));
+
+  el.barcodePausedOverlay.addEventListener("click", () => startBarcodeScanner());
+  el.visionPausedOverlay.addEventListener("click", () => startVisionCamera());
 
   el.searchInput.addEventListener("input", onSearchInput);
-  el.btnStartBarcode.addEventListener("click", startBarcodeScanner);
-  el.btnStopBarcode.addEventListener("click", stopBarcodeScanner);
-  el.btnLookupUpc.addEventListener("click", () => {
-    const upc = el.manualUpcInput.value.trim();
-    if (upc) lookupBarcode(upc);
-  });
+  el.searchInput.addEventListener("keydown", onSearchKeydown);
 
   el.btnLoadVlm.addEventListener("click", loadVisionModel);
-  el.btnStartVisionCam.addEventListener("click", startVisionCamera);
   el.btnSnapVision.addEventListener("click", snapAndAnalyze);
 
   el.btnClearRecent.addEventListener("click", () => {
@@ -140,19 +136,21 @@ function wireEvents() {
   });
 }
 
-function switchMode(mode) {
-  stopBarcodeScanner();
-  stopVisionCamera();
+function activateMode(mode) {
   state.activeMode = mode;
 
-  el.tabs.forEach((b) => {
-    const active = b.dataset.mode === mode;
-    b.classList.toggle("active", active);
-    b.setAttribute("aria-selected", String(active));
-  });
-  Object.entries(el.panels).forEach(([k, panel]) => {
-    panel.classList.toggle("active", k === mode);
-  });
+  el.btnModeBarcode.classList.toggle("active", mode === "barcode");
+  el.btnModeVision.classList.toggle("active", mode === "vision");
+  el.panels.barcode.classList.toggle("active", mode === "barcode");
+  el.panels.vision.classList.toggle("active", mode === "vision");
+
+  if (mode === "barcode") {
+    stopVisionCamera("Camera paused · Tap to scan again");
+    startBarcodeScanner();
+  } else if (mode === "vision") {
+    stopBarcodeScanner("Camera paused · Tap to scan again");
+    startVisionCamera();
+  }
 }
 
 /* ============================================================
@@ -170,7 +168,6 @@ function assessCompany(company) {
   const scoredReasons = [];
   const pills = [];
 
-  // 1. Corporate PAC (55% threshold, $5,000 floor)
   if (pacTotal >= PAC_MIN_DOLLARS) {
     const gopShare = gopUsd / pacTotal;
     const demShare = demUsd / pacTotal;
@@ -191,7 +188,6 @@ function assessCompany(company) {
     }
   }
 
-  // 2. Direct Corporate Super PAC
   let hasSuperPac = false;
   if (sig.super_pac && sig.super_pac.amount_usd >= PAC_MIN_DOLLARS) {
     hasSuperPac = true;
@@ -204,7 +200,6 @@ function assessCompany(company) {
     }
   }
 
-  // 3. Fox News / Conservative Media Ads (12-month recency + OutFox Override)
   let foxActive = false;
   let foxExpired = false;
   if (sig.fox_last_seen) {
@@ -225,7 +220,6 @@ function assessCompany(company) {
     }
   }
 
-  // 4. Always-visible unscored context flags
   for (const flag of company.unscored_flags || []) {
     pills.push({ label: flag.label, tone: "amber" });
   }
@@ -469,14 +463,61 @@ function showUnmappedResult(rawBrand, extraInfo = "") {
 }
 
 /* ============================================================
-   SEARCH & FUZZY MATCHING
+   MANUAL SEARCH (BRAND NAMES + TYPED UPC BARCODES)
    ============================================================ */
+function isLikelyUpc(str) {
+  return /^\d{8,14}$/.test((str || "").trim());
+}
+
+function onSearchKeydown(e) {
+  if (e.key !== "Enter") return;
+  const q = el.searchInput.value.trim();
+  if (!q) return;
+  e.preventDefault();
+  el.searchResults.classList.add("hidden");
+
+  if (isLikelyUpc(q)) {
+    stopBarcodeScanner("Camera paused · Tap to scan again");
+    stopVisionCamera("Camera paused · Tap to scan again");
+    lookupBarcode(q);
+    return;
+  }
+
+  const matches = findMatches(q, 1);
+  if (matches.length) {
+    const m = matches[0].entry;
+    showCompanyResult(m.brandName, m.company, m.categories);
+  } else {
+    showUnmappedResult(q);
+  }
+}
+
 function onSearchInput() {
   const q = el.searchInput.value.trim();
   if (!q) {
     el.searchResults.classList.add("hidden");
     return;
   }
+
+  if (isLikelyUpc(q)) {
+    el.searchResults.classList.remove("hidden");
+    el.searchResults.innerHTML = `
+      <button class="search-item" id="search-upc-btn">
+        <div>
+          <strong>Look up UPC ${escapeHtml(q)}</strong>
+          <div class="search-item-meta">Search Open Food Facts</div>
+        </div>
+        <span class="dot neutral"></span>
+      </button>`;
+    document.getElementById("search-upc-btn").addEventListener("click", () => {
+      el.searchResults.classList.add("hidden");
+      stopBarcodeScanner("Camera paused · Tap to scan again");
+      stopVisionCamera("Camera paused · Tap to scan again");
+      lookupBarcode(q);
+    });
+    return;
+  }
+
   const matches = findMatches(q, 7);
   if (!matches.length) {
     el.searchResults.classList.remove("hidden");
@@ -548,10 +589,14 @@ function findMatches(query, limit = 5) {
 }
 
 /* ============================================================
-   BARCODE SCANNING (ZXing-WASM Ponyfill + Open Food Facts)
+   BARCODE SCANNING (AUTO-START & AUTO-STOP ON DETECT)
    ============================================================ */
 async function startBarcodeScanner() {
-  el.barcodeStatus.textContent = "Loading barcode scanner...";
+  if (state.barcodeStream) return;
+  el.barcodePausedOverlay.classList.add("hidden");
+  el.barcodeGuide.classList.remove("hidden");
+  el.barcodeStatus.textContent = "Starting barcode camera...";
+
   try {
     if (!state.barcodeDetector) {
       const mod = await import(
@@ -567,25 +612,25 @@ async function startBarcodeScanner() {
     });
     el.barcodeVideo.srcObject = state.barcodeStream;
     await el.barcodeVideo.play();
-    el.btnStartBarcode.classList.add("hidden");
-    el.btnStopBarcode.classList.remove("hidden");
-    el.barcodeStatus.textContent = "Point camera at a grocery barcode...";
+    el.barcodeStatus.textContent = "Scanning — align barcode inside box...";
     state.barcodeLoopActive = true;
     scanBarcodeLoop();
   } catch (err) {
-    el.barcodeStatus.textContent = `Camera error: ${err.message}. You can enter a UPC manually below.`;
+    el.barcodeStatus.textContent = `Camera error: ${err.message}. Enter a brand or UPC below.`;
+    stopBarcodeScanner("Tap to retry camera");
   }
 }
 
-function stopBarcodeScanner() {
+function stopBarcodeScanner(overlayMsg = "Camera paused · Tap to scan again") {
   state.barcodeLoopActive = false;
   if (state.barcodeStream) {
     state.barcodeStream.getTracks().forEach((t) => t.stop());
     state.barcodeStream = null;
   }
   el.barcodeVideo.srcObject = null;
-  el.btnStartBarcode.classList.remove("hidden");
-  el.btnStopBarcode.classList.add("hidden");
+  el.barcodeGuide.classList.add("hidden");
+  el.barcodePausedText.textContent = overlayMsg;
+  el.barcodePausedOverlay.classList.remove("hidden");
 }
 
 async function scanBarcodeLoop() {
@@ -596,8 +641,7 @@ async function scanBarcodeLoop() {
         if (codes.length > 0) {
           const code = codes[0].rawValue;
           if (navigator.vibrate) navigator.vibrate(120);
-          stopBarcodeScanner();
-          el.manualUpcInput.value = code;
+          stopBarcodeScanner("Barcode detected · Tap to scan again");
           await lookupBarcode(code);
           return;
         }
@@ -618,14 +662,14 @@ async function lookupBarcode(code) {
     );
     const data = await res.json();
     if (data.status !== 1 || !data.product) {
-      el.barcodeStatus.textContent = `UPC ${cleanCode} not found in Open Food Facts. Try Search or AI Photo.`;
+      el.barcodeStatus.textContent = `UPC ${cleanCode} not found in Open Food Facts.`;
       showUnmappedResult(`UPC ${cleanCode}`, "Not found in Open Food Facts");
       return;
     }
 
     const brandStr = (data.product.brands || "").split(",")[0].trim();
     const productName = data.product.product_name || brandStr || cleanCode;
-    el.barcodeStatus.textContent = `Found: ${productName} (${brandStr || "unknown brand"})`;
+    el.barcodeStatus.textContent = `Detected: ${productName}`;
 
     const matches = findMatches(brandStr || productName, 3);
     if (matches.length > 0 && matches[0].score >= 0.72) {
@@ -661,7 +705,7 @@ function inferCategoriesFromOFF(tags = [], fallback = []) {
 }
 
 /* ============================================================
-   ON-DEVICE AI PHOTO MODE (SmolVLM-256M-Instruct Web Worker)
+   CAMERA SCAN (BETA) — AUTO-START & AUTO-STOP ON DETECT
    ============================================================ */
 function loadVisionModel() {
   if (!state.hasWebGPU) return;
@@ -687,22 +731,31 @@ function onWorkerMessage(e) {
   } else if (msg.type === "ready") {
     state.vlmReady = true;
     el.visionDownloadCard.classList.add("hidden");
-    el.visionCameraCard.classList.remove("hidden");
-    startVisionCamera();
+    el.visionActionRow.classList.remove("hidden");
+    if (state.activeMode === "vision") {
+      if (!state.visionStream) startVisionCamera();
+      else el.btnSnapVision.disabled = false;
+    }
+    el.visionStatus.textContent = "Model ready. Center the brand logo and tap Identify Package.";
   } else if (msg.type === "result") {
     state.vlmBusy = false;
-    el.btnSnapVision.disabled = false;
     handleVisionOutput(msg.text);
   } else if (msg.type === "error") {
     state.vlmBusy = false;
     el.btnLoadVlm.disabled = false;
-    el.btnSnapVision.disabled = !state.visionStream;
+    el.btnSnapVision.disabled = !state.visionStream || !state.vlmReady;
     el.vlmProgressText.textContent = `Error: ${msg.message}`;
     el.visionStatus.textContent = `Error: ${msg.message}`;
   }
 }
 
 async function startVisionCamera() {
+  if (state.visionStream) return;
+  el.visionPausedOverlay.classList.add("hidden");
+  el.visionReticle.classList.remove("hidden");
+  el.visionCandidates.classList.add("hidden");
+  el.visionStatus.textContent = "Starting camera...";
+
   try {
     state.visionStream = await navigator.mediaDevices.getUserMedia({
       video: { facingMode: { ideal: "environment" }, width: { ideal: 1024 } },
@@ -710,20 +763,32 @@ async function startVisionCamera() {
     });
     el.visionVideo.srcObject = state.visionStream;
     await el.visionVideo.play();
-    el.btnSnapVision.disabled = !state.vlmReady;
-    el.visionStatus.textContent = "Center the brand logo in the square and tap Identify.";
+
+    if (state.vlmReady) {
+      el.visionActionRow.classList.remove("hidden");
+      el.btnSnapVision.disabled = false;
+      el.visionStatus.textContent = "Center the brand logo in the square and tap Identify Package.";
+    } else if (state.hasWebGPU) {
+      el.visionStatus.textContent = "Camera active. Download the offline AI model below to identify packages.";
+    } else {
+      el.visionStatus.textContent = "Camera active, but WebGPU is unavailable on this browser. Enter manually below.";
+    }
   } catch (err) {
-    el.visionStatus.textContent = `Camera permission error: ${err.message}`;
+    el.visionStatus.textContent = `Camera error: ${err.message}. Enter manually below.`;
+    stopVisionCamera("Tap to retry camera");
   }
 }
 
-function stopVisionCamera() {
+function stopVisionCamera(overlayMsg = "Camera paused · Tap to scan again") {
   if (state.visionStream) {
     state.visionStream.getTracks().forEach((t) => t.stop());
     state.visionStream = null;
   }
   el.visionVideo.srcObject = null;
+  el.visionReticle.classList.add("hidden");
   el.btnSnapVision.disabled = true;
+  el.visionPausedText.textContent = overlayMsg;
+  el.visionPausedOverlay.classList.remove("hidden");
 }
 
 async function snapAndAnalyze() {
@@ -733,7 +798,6 @@ async function snapAndAnalyze() {
   el.visionCandidates.classList.add("hidden");
   el.visionStatus.textContent = "Reading package on-device...";
 
-  // Crop centered square and resize to single 512x512 tile for SmolVLM
   const video = el.visionVideo;
   const side = Math.min(video.videoWidth, video.videoHeight);
   const sx = (video.videoWidth - side) / 2;
@@ -755,20 +819,30 @@ function handleVisionOutput(rawText) {
   const detectedBrand = (brandMatch ? brandMatch[1] : cleaned).replace(/["'.]/g, "").trim();
   const detectedCategoryHint = catMatch ? catMatch[1].trim() : "";
 
-  el.visionStatus.textContent = `AI saw: "${detectedBrand}"${
+  if (!detectedBrand) {
+    el.visionStatus.textContent = "Could not read a brand — center the logo and try again.";
+    el.btnSnapVision.disabled = !state.visionStream;
+    return;
+  }
+
+  // Auto-stop camera once a brand/product is detected
+  stopVisionCamera("Product detected · Tap to scan again");
+  if (navigator.vibrate) navigator.vibrate(100);
+
+  el.visionStatus.textContent = `Detected: "${detectedBrand}"${
     detectedCategoryHint ? ` (${detectedCategoryHint})` : ""
   }`;
 
   const matches = findMatches(detectedBrand, 3);
   if (matches.length > 0 && matches[0].score >= 0.78) {
     const m = matches[0].entry;
-    showCompanyResult(m.brandName, m.company, m.categories, "AI Photo Scan");
+    showCompanyResult(m.brandName, m.company, m.categories, "Camera Scan (Beta)");
     if (matches.length > 1) renderVisionCandidates(matches.slice(1));
   } else if (matches.length > 0) {
-    el.visionStatus.textContent = `AI saw "${detectedBrand}". Did you mean:`;
+    el.visionStatus.textContent = `Detected "${detectedBrand}". Did you mean:`;
     renderVisionCandidates(matches);
   } else {
-    showUnmappedResult(detectedBrand || "Unrecognized package", "Detected by on-device AI");
+    showUnmappedResult(detectedBrand, "Detected by Camera Scan (Beta)");
   }
 }
 
@@ -783,7 +857,7 @@ function renderVisionCandidates(matches) {
   el.visionCandidates.querySelectorAll(".chip").forEach((btn) => {
     btn.addEventListener("click", () => {
       const m = matches[Number(btn.dataset.candIdx)].entry;
-      showCompanyResult(m.brandName, m.company, m.categories, "AI Photo Scan");
+      showCompanyResult(m.brandName, m.company, m.categories, "Camera Scan (Beta)");
     });
   });
 }
