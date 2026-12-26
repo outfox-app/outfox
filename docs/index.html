@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>OutFox — Grocery Political Scanner</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-row">
+      <div class="logo-mark" aria-hidden="true">🦊</div>
+      <div>
+        <h1>OutFox</h1>
+        <p class="subtitle">Check who your groceries fund</p>
+      </div>
+    </div>
+    <div id="dataset-badge" class="dataset-badge">Starter Seed Data</div>
+  </header>
+
+  <main class="container">
+    <nav class="mode-tabs" role="tablist" aria-label="Scan Mode">
+      <button id="tab-search" class="tab-btn active" role="tab" aria-selected="true" data-mode="search">
+        Search
+      </button>
+      <button id="tab-barcode" class="tab-btn" role="tab" aria-selected="false" data-mode="barcode">
+        Barcode
+      </button>
+      <button id="tab-vision" class="tab-btn" role="tab" aria-selected="false" data-mode="vision">
+        AI Photo
+      </button>
+    </nav>
+
+    <!-- SEARCH MODE -->
+    <section id="panel-search" class="mode-panel active">
+      <div class="search-box">
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Type a brand, company, or aisle (e.g. Doritos, soda)..."
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+        />
+      </div>
+      <div id="search-results" class="search-results hidden"></div>
+      <div class="demo-bar">
+        <span class="demo-label">Quick test:</span>
+        <div id="demo-chips" class="chip-row"></div>
+      </div>
+    </section>
+
+    <!-- BARCODE MODE -->
+    <section id="panel-barcode" class="mode-panel">
+      <div class="camera-frame barcode-frame">
+        <video id="barcode-video" playsinline muted></video>
+        <div class="barcode-guide">
+          <div class="barcode-line"></div>
+          <span>Align UPC barcode inside box</span>
+        </div>
+      </div>
+      <div class="control-row">
+        <button id="btn-start-barcode" class="btn primary">Start Barcode Camera</button>
+        <button id="btn-stop-barcode" class="btn secondary hidden">Stop Camera</button>
+      </div>
+      <p id="barcode-status" class="status-text">Uses Open Food Facts + local OutFox database.</p>
+      <div class="manual-upc">
+        <input id="manual-upc-input" type="text" inputmode="numeric" placeholder="Or type UPC (e.g. 0028400090896)" />
+        <button id="btn-lookup-upc" class="btn secondary">Look Up</button>
+      </div>
+    </section>
+
+    <!-- ON-DEVICE AI PHOTO MODE -->
+    <section id="panel-vision" class="mode-panel">
+      <div id="vision-support-note" class="notice-card hidden"></div>
+
+      <div id="vision-download-card" class="setup-card">
+        <h3>Offline Logo Scanner (On-Device AI)</h3>
+        <p>
+          Runs <strong>SmolVLM-256M</strong> locally on your phone's GPU with zero API keys.
+          First-time setup downloads ~170–250 MB from Hugging Face and caches it offline.
+        </p>
+        <button id="btn-load-vlm" class="btn primary">Download Model (Wi-Fi Recommended)</button>
+        <div id="vlm-progress-wrap" class="progress-wrap hidden">
+          <div class="progress-track"><div id="vlm-progress-bar" class="progress-fill"></div></div>
+          <p id="vlm-progress-text" class="status-text">Initializing...</p>
+        </div>
+      </div>
+
+      <div id="vision-camera-card" class="hidden">
+        <div class="camera-frame vision-frame">
+          <video id="vision-video" playsinline muted></video>
+          <div class="vision-reticle">
+            <span>Center brand logo here</span>
+          </div>
+        </div>
+        <div class="control-row">
+          <button id="btn-start-vision-cam" class="btn secondary">Start Camera</button>
+          <button id="btn-snap-vision" class="btn primary" disabled>Identify Package</button>
+        </div>
+        <p id="vision-status" class="status-text">Model ready. Center a logo and tap Identify.</p>
+        <div id="vision-candidates" class="candidate-row hidden"></div>
+      </div>
+    </section>
+
+    <!-- RESULT SCORECARD -->
+    <section id="result-section" class="result-section hidden" aria-live="polite"></section>
+
+    <!-- THIS TRIP RECENT SCANS -->
+    <section id="recent-section" class="recent-section hidden">
+      <div class="recent-header">
+        <h2>This Trip</h2>
+        <button id="btn-clear-recent" class="text-btn">Clear</button>
+      </div>
+      <div id="recent-list" class="recent-list"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>
+      <strong>OutFox</strong> runs 100% in your browser. Starter build uses sample seed figures until connected to live
+      <a href="https://api.open.fec.gov/" target="_blank" rel="noopener">OpenFEC</a> &amp;
+      <a href="https://github.com/WhoAdvertisesOn/WhoAdvertisesOn" target="_blank" rel="noopener">WhoAdvertisesOn</a> (ODbL) pipelines.
+      Barcode lookups via <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a> (ODbL).
+    </p>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
