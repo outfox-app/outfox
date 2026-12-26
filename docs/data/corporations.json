@@ -1,0 +1,303 @@
+{
+  "is_starter_seed": true,
+  "updated_at": "2026-12-25",
+  "note": "Starter seed data for testing OutFox UI and scoring rules. Replace via Phase 2 GitHub Actions OpenFEC + WhoAdvertisesOn pipeline.",
+  "companies": [
+    {
+      "id": "pepsico",
+      "name": "PepsiCo, Inc.",
+      "brands": [
+        { "name": "Doritos", "categories": ["chips"] },
+        { "name": "Lay's", "categories": ["chips"] },
+        { "name": "Tostitos", "categories": ["chips"] },
+        { "name": "Pepsi", "categories": ["soda"] },
+        { "name": "Mountain Dew", "categories": ["soda"] },
+        { "name": "Quaker Oats", "categories": ["cereal"] },
+        { "name": "Sabra", "categories": ["chips"] }
+      ],
+      "core_signals": {
+        "pac_cycles": ["2024", "2026"],
+        "pac_dem_usd": 148000,
+        "pac_gop_usd": 152000,
+        "fox_last_seen": "2026-11-18",
+        "fox_show": "Sample Seed Entry",
+        "fec_url": "https://www.fec.gov/data/committees/?q=PepsiCo"
+      },
+      "unscored_flags": [
+        {
+          "label": "Trade Group",
+          "detail": "Member of major consumer packaged goods lobbying coalitions (starter placeholder)."
+        }
+      ]
+    },
+    {
+      "id": "coca-cola",
+      "name": "The Coca-Cola Company",
+      "brands": [
+        { "name": "Coca-Cola", "categories": ["soda"] },
+        { "name": "Sprite", "categories": ["soda"] },
+        { "name": "Simply", "categories": ["soda"] },
+        { "name": "Fairlife", "categories": ["dairy-alt"] }
+      ],
+      "core_signals": {
+        "pac_cycles": ["2024", "2026"],
+        "pac_dem_usd": 190000,
+        "pac_gop_usd": 205000,
+        "fox_last_seen": "2025-06-01",
+        "fec_url": "https://www.fec.gov/data/committees/?q=Coca-Cola"
+      },
+      "unscored_flags": []
+    },
+    {
+      "id": "general-mills",
+      "name": "General Mills, Inc.",
+      "brands": [
+        { "name": "Cheerios", "categories": ["cereal"] },
+        { "name": "Lucky Charms", "categories": ["cereal"] },
+        { "name": "Nature Valley", "categories": ["cereal"] },
+        { "name": "Annie's", "categories": ["crackers", "pasta-sauce"] },
+        { "name": "Progresso", "categories": ["soup"] },
+        { "name": "Haagen-Dazs", "categories": ["ice-cream"] }
+      ],
+      "core_signals": {
+        "pac_cycles": ["2024", "2026"],
+        "pac_dem_usd": 92000,
+        "pac_gop_usd": 168000,
+        "fox_last_seen": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=General+Mills"
+      },
+      "unscored_flags": []
+    },
+    {
+      "id": "kraft-heinz",
+      "name": "The Kraft Heinz Company",
+      "brands": [
+        { "name": "Heinz", "categories": ["pasta-sauce"] },
+        { "name": "Classico", "categories": ["pasta-sauce"] },
+        { "name": "Kraft", "categories": ["crackers"] },
+        { "name": "Maxwell House", "categories": ["coffee"] }
+      ],
+      "core_signals": {
+        "pac_cycles": ["2024", "2026"],
+        "pac_dem_usd": 45000,
+        "pac_gop_usd": 110000,
+        "fox_last_seen": "2026-10-04",
+        "fox_show": "Sample Seed Entry",
+        "fec_url": "https://www.fec.gov/data/committees/?q=Kraft+Heinz"
+      },
+      "unscored_flags": []
+    },
+    {
+      "id": "kellanova",
+      "name": "Kellanova / WK Kellogg",
+      "brands": [
+        { "name": "Cheez-It", "categories": ["crackers"] },
+        { "name": "Pringles", "categories": ["chips"] },
+        { "name": "Frosted Flakes", "categories": ["cereal"] },
+        { "name": "Pop-Tarts", "categories": ["cereal"] }
+      ],
+      "core_signals": {
+        "pac_cycles": ["2024", "2026"],
+        "pac_dem_usd": 120000,
+        "pac_gop_usd": 80000,
+        "fox_last_seen": "2026-09-12",
+        "fox_show": "Sample Seed Entry (Tests Fox Override)",
+        "fec_url": "https://www.fec.gov/data/committees/?q=Kellogg"
+      },
+      "unscored_flags": []
+    },
+    {
+      "id": "campbells",
+      "name": "The Campbell's Company",
+      "brands": [
+        { "name": "Campbell's", "categories": ["soup"] },
+        { "name": "Rao's", "categories": ["pasta-sauce"] },
+        { "name": "Goldfish", "categories": ["crackers"] },
+        { "name": "Kettle Brand", "categories": ["chips"] },
+        { "name": "Late July", "categories": ["chips"] }
+      ],
+      "core_signals": {
+        "pac_cycles": ["2024", "2026"],
+        "pac_dem_usd": 52000,
+        "pac_gop_usd": 108000,
+        "fox_last_seen": "2026-12-01",
+        "fox_show": "Sample Seed Entry",
+        "fec_url": "https://www.fec.gov/data/committees/?q=Campbell+Soup"
+      },
+      "unscored_flags": []
+    },
+    {
+      "id": "mars",
+      "name": "Mars, Incorporated",
+      "brands": [
+        { "name": "M&M's", "categories": ["chocolate"] },
+        { "name": "Snickers", "categories": ["chocolate"] },
+        { "name": "KIND", "categories": ["cereal"] }
+      ],
+      "core_signals": {
+        "pac_cycles": ["2024", "2026"],
+        "pac_dem_usd": 61000,
+        "pac_gop_usd": 99000,
+        "fox_last_seen": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Mars"
+      },
+      "unscored_flags": []
+    },
+    {
+      "id": "ben-and-jerrys",
+      "name": "Ben & Jerry's (Independent Board / Unilever)",
+      "brands": [
+        { "name": "Ben & Jerry's", "categories": ["ice-cream"] }
+      ],
+      "core_signals": {
+        "pac_cycles": ["2024", "2026"],
+        "pac_dem_usd": 85000,
+        "pac_gop_usd": 12000,
+        "fox_last_seen": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Unilever"
+      },
+      "unscored_flags": [
+        {
+          "label": "Parent Context",
+          "detail": "Subsidiary of Unilever; starter seed entry demonstrating a Blue-scoring card."
+        }
+      ]
+    },
+    {
+      "id": "costco-kirkland",
+      "name": "Costco Wholesale (Kirkland Signature)",
+      "brands": [
+        { "name": "Kirkland Signature", "categories": ["chips", "coffee", "pasta-sauce", "crackers", "chocolate"] }
+      ],
+      "core_signals": {
+        "pac_cycles": ["2024", "2026"],
+        "pac_dem_usd": 165000,
+        "pac_gop_usd": 42000,
+        "fox_last_seen": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Costco"
+      },
+      "unscored_flags": []
+    },
+    {
+      "id": "newmans-own",
+      "name": "Newman's Own, Inc.",
+      "brands": [
+        { "name": "Newman's Own", "categories": ["pasta-sauce", "chips", "crackers"] }
+      ],
+      "core_signals": {
+        "pac_cycles": ["2024", "2026"],
+        "pac_dem_usd": 0,
+        "pac_gop_usd": 0,
+        "fox_last_seen": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Newmans+Own"
+      },
+      "unscored_flags": [
+        {
+          "label": "Foundation Owned",
+          "detail": "100% of profits donated to Newman's Own Foundation (non-political neutral fallback)."
+        }
+      ]
+    },
+    {
+      "id": "oatly",
+      "name": "Oatly Group AB",
+      "brands": [
+        { "name": "Oatly", "categories": ["dairy-alt", "ice-cream"] }
+      ],
+      "core_signals": {
+        "pac_cycles": ["2024", "2026"],
+        "pac_dem_usd": 0,
+        "pac_gop_usd": 0,
+        "fox_last_seen": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Oatly"
+      },
+      "unscored_flags": []
+    },
+    {
+      "id": "spindrift",
+      "name": "Spindrift Beverage Co.",
+      "brands": [
+        { "name": "Spindrift", "categories": ["soda"] }
+      ],
+      "core_signals": {
+        "pac_cycles": ["2024", "2026"],
+        "pac_dem_usd": 0,
+        "pac_gop_usd": 0,
+        "fox_last_seen": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Spindrift"
+      },
+      "unscored_flags": []
+    },
+    {
+      "id": "natures-path",
+      "name": "Nature's Path Foods",
+      "brands": [
+        { "name": "Nature's Path", "categories": ["cereal"] },
+        { "name": "Que Pasa", "categories": ["chips"] }
+      ],
+      "core_signals": {
+        "pac_cycles": ["2024", "2026"],
+        "pac_dem_usd": 0,
+        "pac_gop_usd": 0,
+        "fox_last_seen": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Natures+Path"
+      },
+      "unscored_flags": []
+    },
+    {
+      "id": "amy-kitchen",
+      "name": "Amy's Kitchen, Inc.",
+      "brands": [
+        { "name": "Amy's", "categories": ["soup", "pasta-sauce"] }
+      ],
+      "core_signals": {
+        "pac_cycles": ["2024", "2026"],
+        "pac_dem_usd": 0,
+        "pac_gop_usd": 0,
+        "fox_last_seen": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Amys+Kitchen"
+      },
+      "unscored_flags": [
+        {
+          "label": "CEO / Founder Donations",
+          "detail": "Example context flag showing unscored leadership details on a Neutral card."
+        }
+      ]
+    },
+    {
+      "id": "tonys-chocolonely",
+      "name": "Tony's Chocolonely",
+      "brands": [
+        { "name": "Tony's Chocolonely", "categories": ["chocolate"] }
+      ],
+      "core_signals": {
+        "pac_cycles": ["2024", "2026"],
+        "pac_dem_usd": 0,
+        "pac_gop_usd": 0,
+        "fox_last_seen": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Tonys+Chocolonely"
+      },
+      "unscored_flags": []
+    },
+    {
+      "id": "equal-exchange",
+      "name": "Equal Exchange Co-op",
+      "brands": [
+        { "name": "Equal Exchange", "categories": ["coffee", "chocolate"] }
+      ],
+      "core_signals": {
+        "pac_cycles": ["2024", "2026"],
+        "pac_dem_usd": 0,
+        "pac_gop_usd": 0,
+        "fox_last_seen": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Equal+Exchange"
+      },
+      "unscored_flags": [
+        {
+          "label": "Worker Co-op",
+          "detail": "Worker-owned fair-trade cooperative with no federal corporate PAC."
+        }
+      ]
+    }
+  ]
+}
