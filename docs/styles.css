@@ -73,7 +73,7 @@ body {
 .dataset-badge {
   font-size: 0.7rem;
   font-weight: 600;
-  padding: 4px 8px;
+  padding: 4px 9px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.14);
   color: #e2e8f0;
@@ -207,26 +207,6 @@ body {
 .dot.neutral { background: var(--neutral); border: 1px solid #94a3b8; }
 .dot.red { background: var(--red); }
 .dot.unmapped { background: transparent; border: 2px dashed #94a3b8; }
-
-.demo-bar {
-  margin-top: 10px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.demo-label {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  font-weight: 600;
-}
-
-.chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
 
 .chip {
   border: 1px solid var(--border);
@@ -647,5 +627,3 @@ body {
   color: var(--text-muted);
   text-align: center;
 }
-
-.app-footer a { color: var(--text-muted); }
