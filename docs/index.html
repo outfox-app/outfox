@@ -4,41 +4,158 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f172a" />
-  <title>OutFox — Grocery Political Scanner</title>
+  <title>OutFox App</title>
+  <meta name="description" content="Spend Mindfully" />
+  <meta property="og:title" content="OutFox App" />
+  <meta property="og:description" content="Spend Mindfully" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:title" content="OutFox App" />
+  <meta name="twitter:description" content="Spend Mindfully" />
+  <meta name="apple-mobile-web-app-title" content="OutFox App" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e0f2fe'/%3E%3Cpath d='M13 31 L10 10 L27 20 Z' fill='%23f97316'/%3E%3Cpath d='M51 31 L54 10 L37 20 Z' fill='%23f97316'/%3E%3Cpath d='M12 34 C12 20 21 15 32 15 C43 15 52 20 52 34 C54 37 55 40 51 42 C48 49 40 54 32 54 C24 54 16 49 13 42 C9 40 10 37 12 34 Z' fill='%23f97316'/%3E%3Cpath d='M13 41 C18 38 25 41 32 41 C39 41 46 38 51 41 C48 49 40 54 32 54 C24 54 16 49 13 41 Z' fill='%23fff7ed'/%3E%3Cpath d='M11 31 C16 26 25 27 32 30 C39 27 48 26 53 31 C54 34 52 39 46 40 C40 41 35 39 32 37 C29 39 24 41 18 40 C12 39 10 34 11 31 Z' fill='%232563eb'/%3E%3Cellipse cx='22.5' cy='34' rx='4.8' ry='4.2' fill='%23fff'/%3E%3Cellipse cx='41.5' cy='34' rx='4.8' ry='4.2' fill='%23fff'/%3E%3Ccircle cx='23' cy='34.2' r='3.1' fill='%230f172a'/%3E%3Ccircle cx='41' cy='34.2' r='3.1' fill='%230f172a'/%3E%3Ccircle cx='21.8' cy='32.8' r='1.2' fill='%23fff'/%3E%3Ccircle cx='39.8' cy='32.8' r='1.2' fill='%23fff'/%3E%3Cellipse cx='32' cy='42.5' rx='2.2' ry='1.5' fill='%23431407'/%3E%3C/svg%3E"
+  />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <header class="app-header">
     <div class="brand-row">
-      <div class="logo-mark" aria-hidden="true">🦊</div>
+      <div class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+          <!-- Soft sky backdrop -->
+          <rect width="64" height="64" rx="14" fill="#e0f2fe" />
+          <!-- Mask ribbons fluttering on right -->
+          <path d="M50 31 L61 27 L59 32 L51 34 Z" fill="#1d4ed8" />
+          <path d="M50 34 L62 36 L59 40 L49 37 Z" fill="#2563eb" />
+          <!-- Cute pointed fox ears -->
+          <path d="M13 31 L10 10 L27 20 Z" fill="#f97316" />
+          <path d="M10 10 L17 14.1 L11.4 17.8 Z" fill="#9a3412" />
+          <path d="M14.8 27 L13.2 15.2 L23.2 21.2 Z" fill="#ffedd5" />
+          <path d="M51 31 L54 10 L37 20 Z" fill="#f97316" />
+          <path d="M54 10 L47 14.1 L52.6 17.8 Z" fill="#9a3412" />
+          <path d="M49.2 27 L50.8 15.2 L40.8 21.2 Z" fill="#ffedd5" />
+          <!-- Head tuft -->
+          <path d="M29 15.5 L31.5 11.2 L33.8 15.2 L36.6 12.6 L35.8 16.5 Z" fill="#f97316" />
+          <!-- Fluffy fox face -->
+          <path d="M12 34 C12 20, 21 15, 32 15 C43 15, 52 20, 52 34 C54.5 37, 55 40.5, 51 42 C48 49.5, 40 54, 32 54 C24 54, 16 49.5, 13 42 C9 40.5, 9.5 37, 12 34 Z" fill="#f97316" />
+          <!-- Cream cheeks & muzzle -->
+          <path d="M13 41 C17.5 37.8, 22.5 40, 27 41.8 C29.2 42.5, 30.8 40.6, 32 40.6 C33.2 40.6, 34.8 42.5, 37 41.8 C41.5 40, 46.5 37.8, 51 41 C48 49.5, 40 54, 32 54 C24 54, 16 49.5, 13 41 Z" fill="#fff7ed" />
+          <!-- Blue Robin Hood domino mask -->
+          <path d="M10.5 31 C15.5 25.5, 25 26.8, 32 29.8 C39 26.8, 48.5 25.5, 53.5 31 C54.5 34.5, 52 39.2, 46 40.2 C40 41.2, 35 39, 32 36.8 C29 39, 24 41.2, 18 40.2 C12 39.2, 9.5 34.5, 10.5 31 Z" fill="#2563eb" stroke="#1e40af" stroke-width="1" />
+          <path d="M14 30.5 C19 27.6, 25.5 28.4, 31 30.6" fill="none" stroke="#60a5fa" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+          <path d="M50 30.5 C45 27.6, 38.5 28.4, 33 30.6" fill="none" stroke="#60a5fa" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+          <!-- Big sparkling anime eyes -->
+          <ellipse cx="22.5" cy="34" rx="5.1" ry="4.5" fill="#ffffff" />
+          <circle cx="23" cy="34.2" r="3.5" fill="#0f172a" />
+          <ellipse cx="23" cy="36" rx="2" ry="0.95" fill="#60a5fa" />
+          <circle cx="21.5" cy="32.6" r="1.45" fill="#ffffff" />
+          <circle cx="24.4" cy="35.3" r="0.65" fill="#ffffff" />
+
+          <ellipse cx="41.5" cy="34" rx="5.1" ry="4.5" fill="#ffffff" />
+          <circle cx="41" cy="34.2" r="3.5" fill="#0f172a" />
+          <ellipse cx="41" cy="36" rx="2" ry="0.95" fill="#60a5fa" />
+          <circle cx="39.5" cy="32.6" r="1.45" fill="#ffffff" />
+          <circle cx="42.4" cy="35.3" r="0.65" fill="#ffffff" />
+
+          <!-- Rosy anime blush -->
+          <ellipse cx="17.5" cy="43.5" rx="3" ry="1.6" fill="#fda4af" opacity="0.9" />
+          <ellipse cx="46.5" cy="43.5" rx="3" ry="1.6" fill="#fda4af" opacity="0.9" />
+          <!-- Cute button nose & smile -->
+          <ellipse cx="32" cy="42.4" rx="2.3" ry="1.6" fill="#431407" />
+          <circle cx="31.3" cy="41.9" r="0.55" fill="#ffffff" />
+          <path d="M27.6 46 Q29.8 48.8 32 46 Q34.2 48.8 36.4 46" fill="none" stroke="#431407" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
       <div>
         <h1>OutFox</h1>
-        <p class="subtitle">Check who your groceries fund</p>
+        <p class="subtitle">Spend Mindfully</p>
       </div>
     </div>
     <div id="dataset-badge" class="dataset-badge">Starter Seed Data</div>
   </header>
 
   <main class="container">
-    <nav class="mode-tabs" role="tablist" aria-label="Scan Mode">
-      <button id="tab-search" class="tab-btn active" role="tab" aria-selected="true" data-mode="search">
-        Search
+    <!-- TWO LARGE PRIMARY MODE BUTTONS -->
+    <nav class="mode-actions" aria-label="Scan Mode">
+      <button id="btn-mode-barcode" class="mode-big-btn" data-mode="barcode">
+        <span class="mode-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
+            <path d="M7 8v8M10 8v8M14 8v8M17 8v8" />
+          </svg>
+        </span>
+        <span class="mode-title">Scan Barcode</span>
       </button>
-      <button id="tab-barcode" class="tab-btn" role="tab" aria-selected="false" data-mode="barcode">
-        Barcode
-      </button>
-      <button id="tab-vision" class="tab-btn" role="tab" aria-selected="false" data-mode="vision">
-        AI Photo
+
+      <button id="btn-mode-vision" class="mode-big-btn" data-mode="vision">
+        <span class="mode-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8z" />
+            <circle cx="12" cy="13" r="3.5" />
+          </svg>
+        </span>
+        <span class="mode-title">Camera Scan (Beta)</span>
       </button>
     </nav>
 
-    <!-- SEARCH MODE -->
-    <section id="panel-search" class="mode-panel active">
+    <!-- BARCODE SCAN PAGE -->
+    <section id="panel-barcode" class="mode-panel">
+      <div class="camera-frame barcode-frame">
+        <video id="barcode-video" playsinline muted></video>
+        <div id="barcode-guide" class="barcode-guide">
+          <div class="barcode-line"></div>
+          <span>Align UPC barcode inside box</span>
+        </div>
+        <button id="barcode-paused-overlay" class="paused-overlay hidden" type="button">
+          <span id="barcode-paused-text">Camera paused · Tap to scan again</span>
+        </button>
+      </div>
+      <p id="barcode-status" class="status-text">Point your camera at a grocery barcode.</p>
+    </section>
+
+    <!-- CAMERA SCAN (BETA) PAGE -->
+    <section id="panel-vision" class="mode-panel">
+      <div class="camera-frame vision-frame">
+        <video id="vision-video" playsinline muted></video>
+        <div id="vision-reticle" class="vision-reticle">
+          <span>Center brand logo here</span>
+        </div>
+        <button id="vision-paused-overlay" class="paused-overlay hidden" type="button">
+          <span id="vision-paused-text">Camera paused · Tap to scan again</span>
+        </button>
+      </div>
+
+      <div id="vision-support-note" class="notice-card hidden"></div>
+
+      <div id="vision-download-card" class="setup-card hidden">
+        <p>
+          <strong>Offline AI model needed once:</strong> downloads ~170–250 MB to your phone's cache (Wi-Fi recommended).
+        </p>
+        <button id="btn-load-vlm" class="btn primary">Download Offline AI Model</button>
+        <div id="vlm-progress-wrap" class="progress-wrap hidden">
+          <div class="progress-track"><div id="vlm-progress-bar" class="progress-fill"></div></div>
+          <p id="vlm-progress-text" class="status-text">Initializing...</p>
+        </div>
+      </div>
+
+      <div id="vision-action-row" class="control-row hidden">
+        <button id="btn-snap-vision" class="btn primary" disabled>Identify Package</button>
+      </div>
+
+      <p id="vision-status" class="status-text">Center a brand logo and tap Identify Package.</p>
+      <div id="vision-candidates" class="candidate-row hidden"></div>
+    </section>
+
+    <!-- SHARED MANUAL SEARCH BAR (BENEATH CAMERA WINDOW ON BOTH PAGES) -->
+    <section id="manual-search-section" class="manual-search-section">
       <div class="search-box">
         <input
           id="search-input"
           type="search"
-          placeholder="Type a brand, company, or aisle (e.g. Doritos, soda)..."
+          placeholder="Enter manually"
+          aria-label="Enter brand, company, or UPC manually"
           autocomplete="off"
           autocorrect="off"
           spellcheck="false"
@@ -48,59 +165,6 @@
       <div class="demo-bar">
         <span class="demo-label">Quick test:</span>
         <div id="demo-chips" class="chip-row"></div>
-      </div>
-    </section>
-
-    <!-- BARCODE MODE -->
-    <section id="panel-barcode" class="mode-panel">
-      <div class="camera-frame barcode-frame">
-        <video id="barcode-video" playsinline muted></video>
-        <div class="barcode-guide">
-          <div class="barcode-line"></div>
-          <span>Align UPC barcode inside box</span>
-        </div>
-      </div>
-      <div class="control-row">
-        <button id="btn-start-barcode" class="btn primary">Start Barcode Camera</button>
-        <button id="btn-stop-barcode" class="btn secondary hidden">Stop Camera</button>
-      </div>
-      <p id="barcode-status" class="status-text">Uses Open Food Facts + local OutFox database.</p>
-      <div class="manual-upc">
-        <input id="manual-upc-input" type="text" inputmode="numeric" placeholder="Or type UPC (e.g. 0028400090896)" />
-        <button id="btn-lookup-upc" class="btn secondary">Look Up</button>
-      </div>
-    </section>
-
-    <!-- ON-DEVICE AI PHOTO MODE -->
-    <section id="panel-vision" class="mode-panel">
-      <div id="vision-support-note" class="notice-card hidden"></div>
-
-      <div id="vision-download-card" class="setup-card">
-        <h3>Offline Logo Scanner (On-Device AI)</h3>
-        <p>
-          Runs <strong>SmolVLM-256M</strong> locally on your phone's GPU with zero API keys.
-          First-time setup downloads ~170–250 MB from Hugging Face and caches it offline.
-        </p>
-        <button id="btn-load-vlm" class="btn primary">Download Model (Wi-Fi Recommended)</button>
-        <div id="vlm-progress-wrap" class="progress-wrap hidden">
-          <div class="progress-track"><div id="vlm-progress-bar" class="progress-fill"></div></div>
-          <p id="vlm-progress-text" class="status-text">Initializing...</p>
-        </div>
-      </div>
-
-      <div id="vision-camera-card" class="hidden">
-        <div class="camera-frame vision-frame">
-          <video id="vision-video" playsinline muted></video>
-          <div class="vision-reticle">
-            <span>Center brand logo here</span>
-          </div>
-        </div>
-        <div class="control-row">
-          <button id="btn-start-vision-cam" class="btn secondary">Start Camera</button>
-          <button id="btn-snap-vision" class="btn primary" disabled>Identify Package</button>
-        </div>
-        <p id="vision-status" class="status-text">Model ready. Center a logo and tap Identify.</p>
-        <div id="vision-candidates" class="candidate-row hidden"></div>
       </div>
     </section>
 
@@ -119,7 +183,7 @@
 
   <footer class="app-footer">
     <p>
-      <strong>OutFox</strong> runs 100% in your browser. Starter build uses sample seed figures until connected to live
+      <strong>OutFox App</strong> runs 100% in your browser. Starter build uses sample seed figures until connected to live
       <a href="https://api.open.fec.gov/" target="_blank" rel="noopener">OpenFEC</a> &amp;
       <a href="https://github.com/WhoAdvertisesOn/WhoAdvertisesOn" target="_blank" rel="noopener">WhoAdvertisesOn</a> (ODbL) pipelines.
       Barcode lookups via <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a> (ODbL).
