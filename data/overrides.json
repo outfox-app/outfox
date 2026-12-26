@@ -1,0 +1,108 @@
+{
+  "cycles": [2024, 2026],
+  "companies": {
+    "procter-gamble": {
+      "fec_queries": ["PROCTER & GAMBLE"],
+      "fox_match_terms": ["procter & gamble", "p&g", "crest", "oral-b", "vicks", "nyquil", "dayquil", "pepto-bismol", "metamucil", "prilosec", "charmin", "bounty", "tide", "dawn", "febreze", "swiffer", "olay", "old spice", "gillette", "head & shoulders", "pantene", "pampers"]
+    },
+    "kimberly-clark": {
+      "fec_queries": ["KIMBERLY-CLARK", "KENVUE"],
+      "fox_match_terms": ["kimberly-clark", "kenvue", "tylenol", "motrin", "benadryl", "zyrtec", "pepcid", "sudafed", "listerine", "neutrogena", "aveeno", "kleenex", "cottonelle", "huggies", "depend", "poise", "band-aid"]
+    },
+    "unilever": {
+      "fec_queries": ["UNILEVER UNITED STATES", "CONOPCO"]
+    },
+    "colgate-palmolive": {
+      "fec_queries": ["COLGATE-PALMOLIVE"]
+    },
+    "haleon": {
+      "fec_queries": ["HALEON"],
+      "fox_match_terms": ["haleon", "advil", "excedrin", "sensodyne", "pronamel", "parodontax", "polident", "tums", "flonase", "robitussin", "theraflu", "voltaren", "emergen-c", "centrum", "benefiber", "abreva", "preparation h"]
+    },
+    "loreal": {
+      "fec_queries": ["L'OREAL USA", "LOREAL USA"]
+    },
+    "church-dwight": {
+      "fec_queries": ["CHURCH & DWIGHT"]
+    },
+    "reckitt": {
+      "fec_queries": ["RECKITT BENCKISER", "RECKITT", "RB HEALTH"]
+    },
+    "bayer": {
+      "fec_queries": ["BAYER CORPORATION"]
+    },
+    "opella-sanofi": {
+      "fec_queries": ["SANOFI US", "SANOFI-AVENTIS", "CHATTEM"]
+    },
+    "henkel": {
+      "fec_queries": ["HENKEL CORPORATION"]
+    },
+    "abbvie": {
+      "fec_queries": ["ABBVIE"]
+    },
+    "3m-solventum": {
+      "fec_queries": ["3M COMPANY", "SOLVENTUM"]
+    },
+    "nestle-health": {
+      "fec_queries": ["NESTLE USA", "NESTLE HEALTH"]
+    },
+    "pharmavite": {
+      "fec_queries": ["OTSUKA AMERICA", "PHARMAVITE"]
+    },
+    "clorox": {
+      "fec_queries": ["CLOROX COMPANY"]
+    },
+    "sc-johnson": {
+      "fec_queries": ["S C JOHNSON", "SC JOHNSON"]
+    },
+    "cvs-health": {
+      "fec_queries": ["CVS HEALTH"]
+    },
+    "walgreens": {
+      "fec_queries": ["WALGREEN CO", "WALGREENS"]
+    },
+    "target": {
+      "fec_queries": ["TARGET CORPORATION"]
+    },
+    "walmart": {
+      "fec_queries": ["WALMART INC", "WAL-MART"]
+    },
+    "amazon": {
+      "fec_queries": ["AMAZON.COM"]
+    },
+    "kroger": {
+      "fec_queries": ["KROGER CO"]
+    },
+    "albertsons": {
+      "fec_queries": ["ALBERTSONS"]
+    },
+    "costco-kirkland": {
+      "fec_queries": ["COSTCO WHOLESALE"]
+    },
+    "pepsico": {
+      "fec_queries": ["PEPSICO"]
+    },
+    "coca-cola": {
+      "fec_queries": ["COCA-COLA COMPANY"]
+    },
+    "general-mills": {
+      "fec_queries": ["GENERAL MILLS"]
+    },
+    "kraft-heinz": {
+      "fec_queries": ["KRAFT HEINZ"]
+    },
+    "mars": {
+      "fec_queries": ["MARS INCORPORATED", "KELLANOVA", "KELLOGG"]
+    },
+    "campbells": {
+      "fec_queries": ["CAMPBELL SOUP", "CAMPBELL'S COMPANY"]
+    },
+    "mondelez": {
+      "fec_queries": ["MONDELEZ"]
+    },
+    "ben-and-jerrys": {
+      "skip_fec": true
+    }
+  },
+  "extra_companies": []
+}
