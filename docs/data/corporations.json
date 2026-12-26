@@ -1,256 +1,1036 @@
 {
-  "is_starter_seed": true,
-  "updated_at": "2026-12-25",
-  "note": "Expanded grocery, pharmacy, bathroom, and OTC starter dataset for testing OutFox UI and matching. Replace placeholder figures via Phase 2 GitHub Actions OpenFEC + WhoAdvertisesOn pipeline.",
+  "is_starter_seed": false,
+  "updated_at": "2026-12-26",
+  "cycles": [
+    "2024",
+    "2026"
+  ],
+  "sources": {
+    "fec": "OpenFEC API (https://api.open.fec.gov/)",
+    "fox_ads": "WhoAdvertisesOn (https://github.com/WhoAdvertisesOn/WhoAdvertisesOn, ODbL v1.0)"
+  },
   "companies": [
     {
       "id": "cvs-health",
       "name": "CVS Health",
-      "aliases": ["CVS", "CVS Pharmacy", "Longs Drugs", "CVS Health Corporation"],
+      "aliases": [
+        "CVS",
+        "CVS Pharmacy",
+        "Longs Drugs",
+        "CVS Health Corporation"
+      ],
       "brands": [
-        { "name": "CVS Health", "categories": ["otc-medicine", "oral-care", "personal-care", "skincare", "soap", "hair-care", "household"] },
-        { "name": "Live Better", "categories": ["otc-medicine", "personal-care"] },
-        { "name": "Beauty 360", "categories": ["skincare", "personal-care", "hair-care", "soap"] },
-        { "name": "One+Other", "categories": ["personal-care", "skincare"] },
-        { "name": "Total Home", "categories": ["household", "personal-care"] },
-        { "name": "Gold Emblem", "categories": ["chips", "soda", "chocolate", "crackers"] }
+        {
+          "name": "CVS Health",
+          "categories": [
+            "otc-medicine",
+            "oral-care",
+            "personal-care",
+            "skincare",
+            "soap",
+            "hair-care",
+            "household"
+          ]
+        },
+        {
+          "name": "Live Better",
+          "categories": [
+            "otc-medicine",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Beauty 360",
+          "categories": [
+            "skincare",
+            "personal-care",
+            "hair-care",
+            "soap"
+          ]
+        },
+        {
+          "name": "One+Other",
+          "categories": [
+            "personal-care",
+            "skincare"
+          ]
+        },
+        {
+          "name": "Total Home",
+          "categories": [
+            "household",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Gold Emblem",
+          "categories": [
+            "chips",
+            "soda",
+            "chocolate",
+            "crackers"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 145000,
-        "pac_gop_usd": 175000,
-        "fox_last_seen": "2026-10-18",
-        "fox_show": "Sample Seed Entry",
-        "fec_url": "https://www.fec.gov/data/committees/?q=CVS+Health"
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [
+          "C00384818"
+        ],
+        "pac_dem_usd": 875000,
+        "pac_gop_usd": 892000,
+        "fox_last_seen": null,
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committee/C00384818/?cycle=2026"
       },
-      "unscored_flags": []
+      "unscored_flags": [
+        {
+          "auto": true,
+          "label": "Trade Group PACs",
+          "detail": "Corporate PAC gave $15,000 to industry trade association PACs (Pharmacy Benefits Alliance, Inc. Political Action Committee (Pba Pac)) in 2024–2026.",
+          "source_url": "https://www.fec.gov/data/committee/C00384818/?cycle=2026"
+        }
+      ]
     },
     {
       "id": "walgreens",
       "name": "Walgreens (Sycamore Partners)",
-      "aliases": ["Walgreen Co", "Walgreens Boots Alliance", "WBA"],
+      "aliases": [
+        "Walgreen Co",
+        "Walgreens Boots Alliance",
+        "WBA"
+      ],
       "brands": [
-        { "name": "Walgreens", "categories": ["otc-medicine", "oral-care", "personal-care", "skincare", "soap", "hair-care", "household"] },
-        { "name": "Complete Home", "categories": ["household", "personal-care"] },
-        { "name": "Nice!", "categories": ["chips", "soda", "chocolate", "crackers"] },
-        { "name": "No7", "categories": ["skincare"] },
-        { "name": "Soap & Glory", "categories": ["soap", "skincare"] }
+        {
+          "name": "Walgreens",
+          "categories": [
+            "otc-medicine",
+            "oral-care",
+            "personal-care",
+            "skincare",
+            "soap",
+            "hair-care",
+            "household"
+          ]
+        },
+        {
+          "name": "Complete Home",
+          "categories": [
+            "household",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Nice!",
+          "categories": [
+            "chips",
+            "soda",
+            "chocolate",
+            "crackers"
+          ]
+        },
+        {
+          "name": "No7",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Soap & Glory",
+          "categories": [
+            "soap",
+            "skincare"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 98000,
-        "pac_gop_usd": 122000,
-        "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Walgreen"
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [
+          "C00160770"
+        ],
+        "pac_dem_usd": 221500,
+        "pac_gop_usd": 228000,
+        "fox_last_seen": "2023-03-12",
+        "fox_show": "The Big Sunday Show (ad: Walgreens)",
+        "fec_url": "https://www.fec.gov/data/committee/C00160770/?cycle=2026"
       },
       "unscored_flags": [
         {
           "label": "Private Equity Owned",
           "detail": "Acquired by Sycamore Partners in August 2025."
+        },
+        {
+          "auto": true,
+          "label": "Trade Group PACs",
+          "detail": "Corporate PAC gave $25,000 to industry trade association PACs (National Association Of Chain Drug Stores, Inc. Political Action Committee, National Association Of Specialty Pharmacy Pac, Retail Industry Leaders Association Political Action Committee Aka Retail Leaders Pac) in 2024–2026.",
+          "source_url": "https://www.fec.gov/data/committee/C00160770/?cycle=2026"
         }
       ]
     },
     {
       "id": "target",
       "name": "Target Corporation",
-      "aliases": ["Target", "Target Brands"],
+      "aliases": [
+        "Target",
+        "Target Brands"
+      ],
       "brands": [
-        { "name": "Up & Up", "categories": ["otc-medicine", "oral-care", "personal-care", "skincare", "soap", "hair-care", "household"] },
-        { "name": "Everspring", "categories": ["soap", "household", "personal-care"] },
-        { "name": "Smartly", "categories": ["soap", "personal-care", "household"] },
-        { "name": "Goodfellow & Co.", "categories": ["hair-care", "soap", "personal-care", "skincare"] },
-        { "name": "Dealworthy", "categories": ["personal-care", "household", "oral-care"] },
-        { "name": "Good & Gather", "categories": ["chips", "cereal", "pasta-sauce", "soda", "coffee", "soup"] }
+        {
+          "name": "Up & Up",
+          "categories": [
+            "otc-medicine",
+            "oral-care",
+            "personal-care",
+            "skincare",
+            "soap",
+            "hair-care",
+            "household"
+          ]
+        },
+        {
+          "name": "Everspring",
+          "categories": [
+            "soap",
+            "household",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Smartly",
+          "categories": [
+            "soap",
+            "personal-care",
+            "household"
+          ]
+        },
+        {
+          "name": "Goodfellow & Co.",
+          "categories": [
+            "hair-care",
+            "soap",
+            "personal-care",
+            "skincare"
+          ]
+        },
+        {
+          "name": "Dealworthy",
+          "categories": [
+            "personal-care",
+            "household",
+            "oral-care"
+          ]
+        },
+        {
+          "name": "Good & Gather",
+          "categories": [
+            "chips",
+            "cereal",
+            "pasta-sauce",
+            "soda",
+            "coffee",
+            "soup"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 120000,
-        "pac_gop_usd": 118000,
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [
+          "C00098061"
+        ],
+        "pac_dem_usd": 448500,
+        "pac_gop_usd": 501500,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Target+Corporation"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committee/C00098061/?cycle=2026"
       },
-      "unscored_flags": []
+      "unscored_flags": [
+        {
+          "auto": true,
+          "label": "Trade Group PACs",
+          "detail": "Corporate PAC gave $10,000 to industry trade association PACs (National Retail Federation Retailpac, Retail Industry Leaders Association Political Action Committee Aka Retail Leaders Pac) in 2024–2026.",
+          "source_url": "https://www.fec.gov/data/committee/C00098061/?cycle=2026"
+        }
+      ]
     },
     {
       "id": "walmart",
       "name": "Walmart Inc.",
-      "aliases": ["Walmart", "Wal-Mart", "Sam's Club"],
+      "aliases": [
+        "Walmart",
+        "Wal-Mart",
+        "Sam's Club"
+      ],
       "brands": [
-        { "name": "Equate", "categories": ["otc-medicine", "oral-care", "personal-care", "skincare", "soap", "hair-care"] },
-        { "name": "Spring Valley", "categories": ["otc-medicine"] },
-        { "name": "Assurance", "categories": ["personal-care"] },
-        { "name": "Parent's Choice", "categories": ["personal-care", "soap"] },
-        { "name": "Great Value", "categories": ["household", "chips", "cereal", "pasta-sauce", "soda", "coffee", "soup"] },
-        { "name": "Member's Mark", "categories": ["otc-medicine", "personal-care", "household", "chips", "coffee"] }
+        {
+          "name": "Equate",
+          "categories": [
+            "otc-medicine",
+            "oral-care",
+            "personal-care",
+            "skincare",
+            "soap",
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Spring Valley",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Assurance",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Parent's Choice",
+          "categories": [
+            "personal-care",
+            "soap"
+          ]
+        },
+        {
+          "name": "Great Value",
+          "categories": [
+            "household",
+            "chips",
+            "cereal",
+            "pasta-sauce",
+            "soda",
+            "coffee",
+            "soup"
+          ]
+        },
+        {
+          "name": "Member's Mark",
+          "categories": [
+            "otc-medicine",
+            "personal-care",
+            "household",
+            "chips",
+            "coffee"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 210000,
-        "pac_gop_usd": 360000,
-        "fox_last_seen": "2026-11-12",
-        "fox_show": "Sample Seed Entry",
-        "fec_url": "https://www.fec.gov/data/committees/?q=Walmart"
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [
+          "C00093054"
+        ],
+        "pac_dem_usd": 1614500,
+        "pac_gop_usd": 1999500,
+        "fox_last_seen": "2022-11-06",
+        "fox_show": "The Next Revolution (ad: Walmart)",
+        "fec_url": "https://www.fec.gov/data/committee/C00093054/?cycle=2026"
       },
-      "unscored_flags": []
+      "unscored_flags": [
+        {
+          "auto": true,
+          "label": "Trade Group PACs",
+          "detail": "Corporate PAC gave $120,000 to industry trade association PACs (Corporate Energy Buyers Association Pac (Ceba Pac), Food Marketplace Inc. Political Action Committee Fmi Foodpac, National Association Of Chain Drug Stores, Inc. Political Action Committee) in 2024–2026.",
+          "source_url": "https://www.fec.gov/data/committee/C00093054/?cycle=2026"
+        }
+      ]
     },
     {
       "id": "amazon",
       "name": "Amazon.com, Inc.",
-      "aliases": ["Amazon", "Whole Foods Market"],
+      "aliases": [
+        "Amazon",
+        "Whole Foods Market"
+      ],
       "brands": [
-        { "name": "Amazon Basics", "categories": ["personal-care", "household", "oral-care", "otc-medicine"] },
-        { "name": "Basic Care", "categories": ["otc-medicine", "personal-care"] },
-        { "name": "Solimo", "categories": ["otc-medicine", "personal-care", "soap", "oral-care", "household"] },
-        { "name": "365 by Whole Foods Market", "categories": ["soap", "skincare", "hair-care", "otc-medicine", "chips", "cereal", "pasta-sauce", "dairy-alt"] }
+        {
+          "name": "Amazon Basics",
+          "categories": [
+            "personal-care",
+            "household",
+            "oral-care",
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Basic Care",
+          "categories": [
+            "otc-medicine",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Solimo",
+          "categories": [
+            "otc-medicine",
+            "personal-care",
+            "soap",
+            "oral-care",
+            "household"
+          ]
+        },
+        {
+          "name": "365 by Whole Foods Market",
+          "categories": [
+            "soap",
+            "skincare",
+            "hair-care",
+            "otc-medicine",
+            "chips",
+            "cereal",
+            "pasta-sauce",
+            "dairy-alt"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 290000,
-        "pac_gop_usd": 310000,
-        "fox_last_seen": "2026-11-28",
-        "fox_show": "Sample Seed Entry",
-        "fec_url": "https://www.fec.gov/data/committees/?q=Amazon"
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [
+          "C00360354"
+        ],
+        "pac_dem_usd": 1355000,
+        "pac_gop_usd": 1471000,
+        "fox_last_seen": "2026-01-13",
+        "fox_show": "Fox and Friends (ad: Amazon)",
+        "fec_url": "https://www.fec.gov/data/committee/C00360354/?cycle=2026"
       },
       "unscored_flags": []
     },
     {
       "id": "kroger",
       "name": "The Kroger Co.",
-      "aliases": ["Kroger", "Ralphs", "Fred Meyer", "QFC", "Smith's", "King Soopers"],
+      "aliases": [
+        "Kroger",
+        "Ralphs",
+        "Fred Meyer",
+        "QFC",
+        "Smith's",
+        "King Soopers"
+      ],
       "brands": [
-        { "name": "Kroger", "categories": ["otc-medicine", "oral-care", "personal-care", "household", "chips", "cereal", "pasta-sauce"] },
-        { "name": "Simple Truth", "categories": ["soap", "personal-care", "household", "chips", "cereal", "dairy-alt"] },
-        { "name": "Comforts", "categories": ["personal-care", "soap"] }
+        {
+          "name": "Kroger",
+          "categories": [
+            "otc-medicine",
+            "oral-care",
+            "personal-care",
+            "household",
+            "chips",
+            "cereal",
+            "pasta-sauce"
+          ]
+        },
+        {
+          "name": "Simple Truth",
+          "categories": [
+            "soap",
+            "personal-care",
+            "household",
+            "chips",
+            "cereal",
+            "dairy-alt"
+          ]
+        },
+        {
+          "name": "Comforts",
+          "categories": [
+            "personal-care",
+            "soap"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 110000,
-        "pac_gop_usd": 165000,
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [
+          "C00059238"
+        ],
+        "pac_dem_usd": 132400,
+        "pac_gop_usd": 198500,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Kroger"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committee/C00059238/?cycle=2026"
       },
       "unscored_flags": []
     },
     {
       "id": "albertsons",
       "name": "Albertsons Companies",
-      "aliases": ["Safeway", "Better Living Brands", "Lucerne"],
+      "aliases": [
+        "Safeway",
+        "Better Living Brands",
+        "Lucerne"
+      ],
       "brands": [
-        { "name": "Signature Care", "categories": ["otc-medicine", "oral-care", "personal-care", "skincare", "soap", "hair-care"] },
-        { "name": "Signature Select", "categories": ["household", "chips", "cereal", "soda", "pasta-sauce"] },
-        { "name": "O Organics", "categories": ["chips", "cereal", "pasta-sauce", "dairy-alt", "soup"] }
+        {
+          "name": "Signature Care",
+          "categories": [
+            "otc-medicine",
+            "oral-care",
+            "personal-care",
+            "skincare",
+            "soap",
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Signature Select",
+          "categories": [
+            "household",
+            "chips",
+            "cereal",
+            "soda",
+            "pasta-sauce"
+          ]
+        },
+        {
+          "name": "O Organics",
+          "categories": [
+            "chips",
+            "cereal",
+            "pasta-sauce",
+            "dairy-alt",
+            "soup"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 45000,
-        "pac_gop_usd": 82000,
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [
+          "C00194084"
+        ],
+        "pac_dem_usd": 191500,
+        "pac_gop_usd": 175000,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Albertsons"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committee/C00194084/?cycle=2026"
       },
       "unscored_flags": []
     },
     {
       "id": "procter-gamble",
       "name": "Procter & Gamble",
-      "aliases": ["P&G", "Procter and Gamble", "Procter & Gamble Manufacturing"],
+      "aliases": [
+        "P&G",
+        "Procter and Gamble",
+        "Procter & Gamble Manufacturing"
+      ],
       "brands": [
-        { "name": "Crest", "categories": ["oral-care"] },
-        { "name": "Oral-B", "categories": ["oral-care"] },
-        { "name": "Scope", "categories": ["oral-care"] },
-        { "name": "Fixodent", "categories": ["oral-care"] },
-        { "name": "Head & Shoulders", "categories": ["hair-care"] },
-        { "name": "Pantene", "categories": ["hair-care"] },
-        { "name": "Herbal Essences", "categories": ["hair-care"] },
-        { "name": "Aussie", "categories": ["hair-care"] },
-        { "name": "Old Spice", "categories": ["personal-care", "soap"] },
-        { "name": "Secret", "categories": ["personal-care"] },
-        { "name": "Native", "categories": ["personal-care", "soap", "hair-care"] },
-        { "name": "Olay", "categories": ["skincare", "soap"] },
-        { "name": "Ivory", "categories": ["soap"] },
-        { "name": "Safeguard", "categories": ["soap"] },
-        { "name": "Gillette", "categories": ["personal-care"] },
-        { "name": "Venus", "categories": ["personal-care"] },
-        { "name": "Braun", "categories": ["personal-care"] },
-        { "name": "Vicks", "categories": ["otc-medicine"] },
-        { "name": "NyQuil", "categories": ["otc-medicine"] },
-        { "name": "DayQuil", "categories": ["otc-medicine"] },
-        { "name": "ZzzQuil", "categories": ["otc-medicine"] },
-        { "name": "Pepto-Bismol", "categories": ["otc-medicine"] },
-        { "name": "Metamucil", "categories": ["otc-medicine"] },
-        { "name": "Prilosec", "categories": ["otc-medicine"] },
-        { "name": "Align", "categories": ["otc-medicine"] },
-        { "name": "Charmin", "categories": ["personal-care", "household"] },
-        { "name": "Puffs", "categories": ["personal-care", "household"] },
-        { "name": "Bounty", "categories": ["household"] },
-        { "name": "Tide", "categories": ["household"] },
-        { "name": "Gain", "categories": ["household"] },
-        { "name": "Downy", "categories": ["household"] },
-        { "name": "Dawn", "categories": ["household"] },
-        { "name": "Cascade", "categories": ["household"] },
-        { "name": "Febreze", "categories": ["household"] },
-        { "name": "Swiffer", "categories": ["household"] },
-        { "name": "Mr. Clean", "categories": ["household"] },
-        { "name": "Tampax", "categories": ["personal-care"] },
-        { "name": "Always", "categories": ["personal-care"] },
-        { "name": "Pampers", "categories": ["personal-care"] },
-        { "name": "Luvs", "categories": ["personal-care"] }
+        {
+          "name": "Crest",
+          "categories": [
+            "oral-care"
+          ]
+        },
+        {
+          "name": "Oral-B",
+          "categories": [
+            "oral-care"
+          ]
+        },
+        {
+          "name": "Scope",
+          "categories": [
+            "oral-care"
+          ]
+        },
+        {
+          "name": "Fixodent",
+          "categories": [
+            "oral-care"
+          ]
+        },
+        {
+          "name": "Head & Shoulders",
+          "categories": [
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Pantene",
+          "categories": [
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Herbal Essences",
+          "categories": [
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Aussie",
+          "categories": [
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Old Spice",
+          "categories": [
+            "personal-care",
+            "soap"
+          ]
+        },
+        {
+          "name": "Secret",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Native",
+          "categories": [
+            "personal-care",
+            "soap",
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Olay",
+          "categories": [
+            "skincare",
+            "soap"
+          ]
+        },
+        {
+          "name": "Ivory",
+          "categories": [
+            "soap"
+          ]
+        },
+        {
+          "name": "Safeguard",
+          "categories": [
+            "soap"
+          ]
+        },
+        {
+          "name": "Gillette",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Venus",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Braun",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Vicks",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "NyQuil",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "DayQuil",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "ZzzQuil",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Pepto-Bismol",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Metamucil",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Prilosec",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Align",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Charmin",
+          "categories": [
+            "personal-care",
+            "household"
+          ]
+        },
+        {
+          "name": "Puffs",
+          "categories": [
+            "personal-care",
+            "household"
+          ]
+        },
+        {
+          "name": "Bounty",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Tide",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Gain",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Downy",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Dawn",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Cascade",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Febreze",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Swiffer",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Mr. Clean",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Tampax",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Always",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Pampers",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Luvs",
+          "categories": [
+            "personal-care"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 140000,
-        "pac_gop_usd": 195000,
-        "fox_last_seen": "2026-11-20",
-        "fox_show": "Sample Seed Entry",
-        "fec_url": "https://www.fec.gov/data/committees/?q=Procter+%26+Gamble"
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [
+          "C00257329"
+        ],
+        "pac_dem_usd": 254500,
+        "pac_gop_usd": 253000,
+        "fox_last_seen": "2026-07-01",
+        "fox_show": "Jesse Watters Primetime (ad: Procter and Gamble)",
+        "fec_url": "https://www.fec.gov/data/committee/C00257329/?cycle=2026"
       },
       "unscored_flags": []
     },
     {
       "id": "kimberly-clark",
       "name": "Kimberly-Clark (incl. Kenvue)",
-      "aliases": ["Kenvue", "Kenvue Brands", "Johnson & Johnson Consumer", "Johnson and Johnson", "McNeil", "McNeil Consumer", "J&J"],
+      "aliases": [
+        "Kenvue",
+        "Kenvue Brands",
+        "Johnson & Johnson Consumer",
+        "Johnson and Johnson",
+        "McNeil",
+        "McNeil Consumer",
+        "J&J"
+      ],
       "brands": [
-        { "name": "Tylenol", "categories": ["otc-medicine"] },
-        { "name": "Motrin", "categories": ["otc-medicine"] },
-        { "name": "Benadryl", "categories": ["otc-medicine"] },
-        { "name": "Zyrtec", "categories": ["otc-medicine"] },
-        { "name": "Pepcid", "categories": ["otc-medicine"] },
-        { "name": "Sudafed", "categories": ["otc-medicine"] },
-        { "name": "Imodium", "categories": ["otc-medicine"] },
-        { "name": "Lactaid", "categories": ["otc-medicine"] },
-        { "name": "Neosporin", "categories": ["otc-medicine"] },
-        { "name": "Band-Aid", "categories": ["otc-medicine", "personal-care"] },
-        { "name": "Visine", "categories": ["otc-medicine"] },
-        { "name": "Zarbee's", "categories": ["otc-medicine"] },
-        { "name": "Nicorette", "categories": ["otc-medicine"] },
-        { "name": "Listerine", "categories": ["oral-care"] },
-        { "name": "Neutrogena", "categories": ["skincare", "soap"] },
-        { "name": "Aveeno", "categories": ["skincare", "soap", "hair-care"] },
-        { "name": "Clean & Clear", "categories": ["skincare"] },
-        { "name": "Lubriderm", "categories": ["skincare"] },
-        { "name": "Desitin", "categories": ["skincare"] },
-        { "name": "Johnson's", "categories": ["soap", "skincare", "hair-care"] },
-        { "name": "OGX", "categories": ["hair-care"] },
-        { "name": "Maui Moisture", "categories": ["hair-care"] },
-        { "name": "Rogaine", "categories": ["hair-care", "otc-medicine"] },
-        { "name": "Kleenex", "categories": ["personal-care", "household"] },
-        { "name": "Cottonelle", "categories": ["personal-care", "household"] },
-        { "name": "Scott", "categories": ["personal-care", "household"] },
-        { "name": "Viva", "categories": ["household"] },
-        { "name": "Huggies", "categories": ["personal-care"] },
-        { "name": "Pull-Ups", "categories": ["personal-care"] },
-        { "name": "Kotex", "categories": ["personal-care"] },
-        { "name": "U by Kotex", "categories": ["personal-care"] },
-        { "name": "Depend", "categories": ["personal-care"] },
-        { "name": "Poise", "categories": ["personal-care"] }
+        {
+          "name": "Tylenol",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Motrin",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Benadryl",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Zyrtec",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Pepcid",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Sudafed",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Imodium",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Lactaid",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Neosporin",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Band-Aid",
+          "categories": [
+            "otc-medicine",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Visine",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Zarbee's",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Nicorette",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Listerine",
+          "categories": [
+            "oral-care"
+          ]
+        },
+        {
+          "name": "Neutrogena",
+          "categories": [
+            "skincare",
+            "soap"
+          ]
+        },
+        {
+          "name": "Aveeno",
+          "categories": [
+            "skincare",
+            "soap",
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Clean & Clear",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Lubriderm",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Desitin",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Johnson's",
+          "categories": [
+            "soap",
+            "skincare",
+            "hair-care"
+          ]
+        },
+        {
+          "name": "OGX",
+          "categories": [
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Maui Moisture",
+          "categories": [
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Rogaine",
+          "categories": [
+            "hair-care",
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Kleenex",
+          "categories": [
+            "personal-care",
+            "household"
+          ]
+        },
+        {
+          "name": "Cottonelle",
+          "categories": [
+            "personal-care",
+            "household"
+          ]
+        },
+        {
+          "name": "Scott",
+          "categories": [
+            "personal-care",
+            "household"
+          ]
+        },
+        {
+          "name": "Viva",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Huggies",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Pull-Ups",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Kotex",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "U by Kotex",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Depend",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Poise",
+          "categories": [
+            "personal-care"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 65000,
-        "pac_gop_usd": 125000,
-        "fox_last_seen": "2026-10-15",
-        "fox_show": "Sample Seed Entry",
-        "fec_url": "https://www.fec.gov/data/committees/?q=Kimberly-Clark"
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
+        "pac_dem_usd": 0,
+        "pac_gop_usd": 0,
+        "fox_last_seen": null,
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Kimberly-Clark%20%28incl.%20Kenvue%29"
       },
       "unscored_flags": [
         {
@@ -262,32 +1042,141 @@
     {
       "id": "unilever",
       "name": "Unilever",
-      "aliases": ["Unilever United States", "Conopco"],
+      "aliases": [
+        "Unilever United States",
+        "Conopco"
+      ],
       "brands": [
-        { "name": "Dove", "categories": ["soap", "personal-care", "hair-care", "skincare"] },
-        { "name": "Axe", "categories": ["personal-care", "soap"] },
-        { "name": "Degree", "categories": ["personal-care"] },
-        { "name": "Vaseline", "categories": ["skincare"] },
-        { "name": "TRESemme", "categories": ["hair-care"] },
-        { "name": "Nexxus", "categories": ["hair-care"] },
-        { "name": "SheaMoisture", "categories": ["hair-care", "soap", "skincare"] },
-        { "name": "Simple", "categories": ["skincare"] },
-        { "name": "Dr. Squatch", "categories": ["soap", "personal-care", "hair-care"] },
-        { "name": "Schmidt's", "categories": ["personal-care"] },
-        { "name": "Love Beauty and Planet", "categories": ["hair-care", "soap"] },
-        { "name": "Paula's Choice", "categories": ["skincare"] },
-        { "name": "Dermalogica", "categories": ["skincare"] },
-        { "name": "Murad", "categories": ["skincare"] },
-        { "name": "Seventh Generation", "categories": ["household", "personal-care"] },
-        { "name": "Olly", "categories": ["otc-medicine"] },
-        { "name": "Liquid I.V.", "categories": ["otc-medicine"] },
-        { "name": "Nutrafol", "categories": ["hair-care", "otc-medicine"] }
+        {
+          "name": "Dove",
+          "categories": [
+            "soap",
+            "personal-care",
+            "hair-care",
+            "skincare"
+          ]
+        },
+        {
+          "name": "Axe",
+          "categories": [
+            "personal-care",
+            "soap"
+          ]
+        },
+        {
+          "name": "Degree",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Vaseline",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "TRESemme",
+          "categories": [
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Nexxus",
+          "categories": [
+            "hair-care"
+          ]
+        },
+        {
+          "name": "SheaMoisture",
+          "categories": [
+            "hair-care",
+            "soap",
+            "skincare"
+          ]
+        },
+        {
+          "name": "Simple",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Dr. Squatch",
+          "categories": [
+            "soap",
+            "personal-care",
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Schmidt's",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Love Beauty and Planet",
+          "categories": [
+            "hair-care",
+            "soap"
+          ]
+        },
+        {
+          "name": "Paula's Choice",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Dermalogica",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Murad",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Seventh Generation",
+          "categories": [
+            "household",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Olly",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Liquid I.V.",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Nutrafol",
+          "categories": [
+            "hair-care",
+            "otc-medicine"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 42000,
-        "pac_gop_usd": 44000,
-        "fox_last_seen": null,
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
+        "pac_dem_usd": 0,
+        "pac_gop_usd": 0,
+        "fox_last_seen": "2025-12-11",
+        "fox_show": "America Reports (ad: Nutrafol)",
         "fec_url": "https://www.fec.gov/data/committees/?q=Unilever"
       },
       "unscored_flags": [
@@ -300,100 +1189,406 @@
     {
       "id": "colgate-palmolive",
       "name": "Colgate-Palmolive Company",
-      "aliases": ["Colgate", "Tom's of Maine"],
+      "aliases": [
+        "Colgate",
+        "Tom's of Maine"
+      ],
       "brands": [
-        { "name": "Colgate", "categories": ["oral-care"] },
-        { "name": "Tom's of Maine", "categories": ["oral-care", "personal-care", "soap"] },
-        { "name": "Hello", "categories": ["oral-care"] },
-        { "name": "Softsoap", "categories": ["soap"] },
-        { "name": "Irish Spring", "categories": ["soap"] },
-        { "name": "Speed Stick", "categories": ["personal-care"] },
-        { "name": "Lady Speed Stick", "categories": ["personal-care"] },
-        { "name": "EltaMD", "categories": ["skincare"] },
-        { "name": "PCA Skin", "categories": ["skincare"] },
-        { "name": "Palmolive", "categories": ["household"] },
-        { "name": "Ajax", "categories": ["household"] },
-        { "name": "Fabuloso", "categories": ["household"] },
-        { "name": "Murphy Oil Soap", "categories": ["household"] }
+        {
+          "name": "Colgate",
+          "categories": [
+            "oral-care"
+          ]
+        },
+        {
+          "name": "Tom's of Maine",
+          "categories": [
+            "oral-care",
+            "personal-care",
+            "soap"
+          ]
+        },
+        {
+          "name": "Hello",
+          "categories": [
+            "oral-care"
+          ]
+        },
+        {
+          "name": "Softsoap",
+          "categories": [
+            "soap"
+          ]
+        },
+        {
+          "name": "Irish Spring",
+          "categories": [
+            "soap"
+          ]
+        },
+        {
+          "name": "Speed Stick",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Lady Speed Stick",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "EltaMD",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "PCA Skin",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Palmolive",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Ajax",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Fabuloso",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Murphy Oil Soap",
+          "categories": [
+            "household"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 38000,
-        "pac_gop_usd": 42000,
-        "fox_last_seen": "2026-08-22",
-        "fox_show": "Sample Seed Entry",
-        "fec_url": "https://www.fec.gov/data/committees/?q=Colgate-Palmolive"
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
+        "pac_dem_usd": 0,
+        "pac_gop_usd": 0,
+        "fox_last_seen": null,
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Colgate-Palmolive%20Company"
       },
       "unscored_flags": []
     },
     {
       "id": "haleon",
       "name": "Haleon",
-      "aliases": ["Haleon US", "GSK Consumer", "GlaxoSmithKline Consumer", "Pfizer Consumer"],
+      "aliases": [
+        "Haleon US",
+        "GSK Consumer",
+        "GlaxoSmithKline Consumer",
+        "Pfizer Consumer"
+      ],
       "brands": [
-        { "name": "Advil", "categories": ["otc-medicine"] },
-        { "name": "Excedrin", "categories": ["otc-medicine"] },
-        { "name": "Sensodyne", "categories": ["oral-care"] },
-        { "name": "Pronamel", "categories": ["oral-care"] },
-        { "name": "Parodontax", "categories": ["oral-care"] },
-        { "name": "Polident", "categories": ["oral-care"] },
-        { "name": "Poligrip", "categories": ["oral-care"] },
-        { "name": "Biotene", "categories": ["oral-care"] },
-        { "name": "Aquafresh", "categories": ["oral-care"] },
-        { "name": "Tums", "categories": ["otc-medicine"] },
-        { "name": "Gas-X", "categories": ["otc-medicine"] },
-        { "name": "Ex-Lax", "categories": ["otc-medicine"] },
-        { "name": "Flonase", "categories": ["otc-medicine"] },
-        { "name": "Robitussin", "categories": ["otc-medicine"] },
-        { "name": "Theraflu", "categories": ["otc-medicine"] },
-        { "name": "Voltaren", "categories": ["otc-medicine"] },
-        { "name": "Emergen-C", "categories": ["otc-medicine"] },
-        { "name": "Centrum", "categories": ["otc-medicine"] },
-        { "name": "Caltrate", "categories": ["otc-medicine"] },
-        { "name": "Benefiber", "categories": ["otc-medicine"] },
-        { "name": "Abreva", "categories": ["otc-medicine"] },
-        { "name": "Preparation H", "categories": ["otc-medicine"] }
+        {
+          "name": "Advil",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Excedrin",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Sensodyne",
+          "categories": [
+            "oral-care"
+          ]
+        },
+        {
+          "name": "Pronamel",
+          "categories": [
+            "oral-care"
+          ]
+        },
+        {
+          "name": "Parodontax",
+          "categories": [
+            "oral-care"
+          ]
+        },
+        {
+          "name": "Polident",
+          "categories": [
+            "oral-care"
+          ]
+        },
+        {
+          "name": "Poligrip",
+          "categories": [
+            "oral-care"
+          ]
+        },
+        {
+          "name": "Biotene",
+          "categories": [
+            "oral-care"
+          ]
+        },
+        {
+          "name": "Aquafresh",
+          "categories": [
+            "oral-care"
+          ]
+        },
+        {
+          "name": "Tums",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Gas-X",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Ex-Lax",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Flonase",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Robitussin",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Theraflu",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Voltaren",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Emergen-C",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Centrum",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Caltrate",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Benefiber",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Abreva",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Preparation H",
+          "categories": [
+            "otc-medicine"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 55000,
-        "pac_gop_usd": 88000,
-        "fox_last_seen": "2026-11-05",
-        "fox_show": "Sample Seed Entry",
-        "fec_url": "https://www.fec.gov/data/committees/?q=Haleon"
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [
+          "C00824631"
+        ],
+        "pac_dem_usd": 39000,
+        "pac_gop_usd": 62500,
+        "fox_last_seen": "2026-03-08",
+        "fox_show": "Fox News Live (ad: Haleon)",
+        "fec_url": "https://www.fec.gov/data/committee/C00824631/?cycle=2026"
       },
       "unscored_flags": []
     },
     {
       "id": "loreal",
       "name": "L'Oreal",
-      "aliases": ["L'Oreal USA", "Loreal", "L'Oreal Paris"],
+      "aliases": [
+        "L'Oreal USA",
+        "Loreal",
+        "L'Oreal Paris"
+      ],
       "brands": [
-        { "name": "CeraVe", "categories": ["skincare", "soap"] },
-        { "name": "La Roche-Posay", "categories": ["skincare"] },
-        { "name": "L'Oreal Paris", "categories": ["hair-care", "skincare"] },
-        { "name": "Garnier", "categories": ["hair-care", "skincare"] },
-        { "name": "Maybelline", "categories": ["personal-care"] },
-        { "name": "NYX", "categories": ["personal-care"] },
-        { "name": "Essie", "categories": ["personal-care"] },
-        { "name": "Thayers", "categories": ["skincare"] },
-        { "name": "Kiehl's", "categories": ["skincare", "hair-care"] },
-        { "name": "Vichy", "categories": ["skincare"] },
-        { "name": "Redken", "categories": ["hair-care"] },
-        { "name": "Matrix", "categories": ["hair-care"] },
-        { "name": "Pureology", "categories": ["hair-care"] },
-        { "name": "Biolage", "categories": ["hair-care"] },
-        { "name": "Youth to the People", "categories": ["skincare"] },
-        { "name": "Aesop", "categories": ["soap", "skincare", "hair-care"] },
-        { "name": "SkinCeuticals", "categories": ["skincare"] },
-        { "name": "IT Cosmetics", "categories": ["skincare", "personal-care"] },
-        { "name": "Urban Decay", "categories": ["personal-care"] }
+        {
+          "name": "CeraVe",
+          "categories": [
+            "skincare",
+            "soap"
+          ]
+        },
+        {
+          "name": "La Roche-Posay",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "L'Oreal Paris",
+          "categories": [
+            "hair-care",
+            "skincare"
+          ]
+        },
+        {
+          "name": "Garnier",
+          "categories": [
+            "hair-care",
+            "skincare"
+          ]
+        },
+        {
+          "name": "Maybelline",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "NYX",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Essie",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Thayers",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Kiehl's",
+          "categories": [
+            "skincare",
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Vichy",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Redken",
+          "categories": [
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Matrix",
+          "categories": [
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Pureology",
+          "categories": [
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Biolage",
+          "categories": [
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Youth to the People",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Aesop",
+          "categories": [
+            "soap",
+            "skincare",
+            "hair-care"
+          ]
+        },
+        {
+          "name": "SkinCeuticals",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "IT Cosmetics",
+          "categories": [
+            "skincare",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Urban Decay",
+          "categories": [
+            "personal-care"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 24000,
-        "pac_gop_usd": 22000,
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
+        "pac_dem_usd": 0,
+        "pac_gop_usd": 0,
         "fox_last_seen": null,
+        "fox_show": null,
         "fec_url": "https://www.fec.gov/data/committees/?q=L%27Oreal"
       },
       "unscored_flags": []
@@ -401,62 +1596,234 @@
     {
       "id": "church-dwight",
       "name": "Church & Dwight Co.",
-      "aliases": ["Church and Dwight"],
+      "aliases": [
+        "Church and Dwight"
+      ],
       "brands": [
-        { "name": "Arm & Hammer", "categories": ["oral-care", "personal-care", "household"] },
-        { "name": "TheraBreath", "categories": ["oral-care"] },
-        { "name": "Waterpik", "categories": ["oral-care"] },
-        { "name": "Orajel", "categories": ["oral-care", "otc-medicine"] },
-        { "name": "Spinbrush", "categories": ["oral-care"] },
-        { "name": "Batiste", "categories": ["hair-care"] },
-        { "name": "Hero Cosmetics", "categories": ["skincare"] },
-        { "name": "Mighty Patch", "categories": ["skincare"] },
-        { "name": "Nair", "categories": ["personal-care"] },
-        { "name": "Trojan", "categories": ["personal-care"] },
-        { "name": "First Response", "categories": ["otc-medicine", "personal-care"] },
-        { "name": "Vitafusion", "categories": ["otc-medicine"] },
-        { "name": "L'il Critters", "categories": ["otc-medicine"] },
-        { "name": "Zicam", "categories": ["otc-medicine"] },
-        { "name": "OxiClean", "categories": ["household"] },
-        { "name": "Kaboom", "categories": ["household"] }
+        {
+          "name": "Arm & Hammer",
+          "categories": [
+            "oral-care",
+            "personal-care",
+            "household"
+          ]
+        },
+        {
+          "name": "TheraBreath",
+          "categories": [
+            "oral-care"
+          ]
+        },
+        {
+          "name": "Waterpik",
+          "categories": [
+            "oral-care"
+          ]
+        },
+        {
+          "name": "Orajel",
+          "categories": [
+            "oral-care",
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Spinbrush",
+          "categories": [
+            "oral-care"
+          ]
+        },
+        {
+          "name": "Batiste",
+          "categories": [
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Hero Cosmetics",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Mighty Patch",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Nair",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Trojan",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "First Response",
+          "categories": [
+            "otc-medicine",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Vitafusion",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "L'il Critters",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Zicam",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "OxiClean",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Kaboom",
+          "categories": [
+            "household"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 18000,
-        "pac_gop_usd": 46000,
-        "fox_last_seen": "2026-09-28",
-        "fox_show": "Sample Seed Entry",
-        "fec_url": "https://www.fec.gov/data/committees/?q=Church+%26+Dwight"
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
+        "pac_dem_usd": 0,
+        "pac_gop_usd": 0,
+        "fox_last_seen": "2023-12-06",
+        "fox_show": "Special Report (ad: Zicam)",
+        "fec_url": "https://www.fec.gov/data/committees/?q=Church%20%26%20Dwight%20Co."
       },
       "unscored_flags": []
     },
     {
       "id": "reckitt",
       "name": "Reckitt",
-      "aliases": ["RB Health", "Reckitt Benckiser"],
+      "aliases": [
+        "RB Health",
+        "Reckitt Benckiser"
+      ],
       "brands": [
-        { "name": "Mucinex", "categories": ["otc-medicine"] },
-        { "name": "Delsym", "categories": ["otc-medicine"] },
-        { "name": "Cepacol", "categories": ["otc-medicine"] },
-        { "name": "Airborne", "categories": ["otc-medicine"] },
-        { "name": "Move Free", "categories": ["otc-medicine"] },
-        { "name": "MegaRed", "categories": ["otc-medicine"] },
-        { "name": "Biofreeze", "categories": ["otc-medicine"] },
-        { "name": "Clearasil", "categories": ["skincare"] },
-        { "name": "Veet", "categories": ["personal-care"] },
-        { "name": "Lysol", "categories": ["household"] },
-        { "name": "Finish", "categories": ["household"] },
-        { "name": "Air Wick", "categories": ["household"] },
-        { "name": "Woolite", "categories": ["household"] },
-        { "name": "Durex", "categories": ["personal-care"] },
-        { "name": "K-Y", "categories": ["personal-care"] }
+        {
+          "name": "Mucinex",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Delsym",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Cepacol",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Airborne",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Move Free",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "MegaRed",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Biofreeze",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Clearasil",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Veet",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Lysol",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Finish",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Air Wick",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Woolite",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Durex",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "K-Y",
+          "categories": [
+            "personal-care"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 22000,
-        "pac_gop_usd": 49000,
-        "fox_last_seen": "2026-10-30",
-        "fox_show": "Sample Seed Entry",
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
+        "pac_dem_usd": 0,
+        "pac_gop_usd": 0,
+        "fox_last_seen": "2026-03-08",
+        "fox_show": "Fox News Live (ad: Reckitt)",
         "fec_url": "https://www.fec.gov/data/committees/?q=Reckitt"
       },
       "unscored_flags": []
@@ -464,29 +1831,107 @@
     {
       "id": "bayer",
       "name": "Bayer",
-      "aliases": ["Bayer HealthCare", "Bayer Corporation"],
+      "aliases": [
+        "Bayer HealthCare",
+        "Bayer Corporation"
+      ],
       "brands": [
-        { "name": "Bayer Aspirin", "categories": ["otc-medicine"] },
-        { "name": "Aleve", "categories": ["otc-medicine"] },
-        { "name": "Claritin", "categories": ["otc-medicine"] },
-        { "name": "Alka-Seltzer", "categories": ["otc-medicine"] },
-        { "name": "MiraLAX", "categories": ["otc-medicine"] },
-        { "name": "Phillips'", "categories": ["otc-medicine"] },
-        { "name": "One A Day", "categories": ["otc-medicine"] },
-        { "name": "Flintstones", "categories": ["otc-medicine"] },
-        { "name": "Afrin", "categories": ["otc-medicine"] },
-        { "name": "Coricidin", "categories": ["otc-medicine"] },
-        { "name": "Lotrimin", "categories": ["otc-medicine"] },
-        { "name": "Tinactin", "categories": ["otc-medicine"] },
-        { "name": "Midol", "categories": ["otc-medicine"] },
-        { "name": "A+D", "categories": ["skincare", "otc-medicine"] }
+        {
+          "name": "Bayer Aspirin",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Aleve",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Claritin",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Alka-Seltzer",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "MiraLAX",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Phillips'",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "One A Day",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Flintstones",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Afrin",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Coricidin",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Lotrimin",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Tinactin",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Midol",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "A+D",
+          "categories": [
+            "skincare",
+            "otc-medicine"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 115000,
-        "pac_gop_usd": 185000,
-        "fox_last_seen": "2026-11-10",
-        "fox_show": "Sample Seed Entry",
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
+        "pac_dem_usd": 0,
+        "pac_gop_usd": 0,
+        "fox_last_seen": "2026-01-25",
+        "fox_show": "Fox and Friends Weekend (ad: Bayer)",
         "fec_url": "https://www.fec.gov/data/committees/?q=Bayer"
       },
       "unscored_flags": []
@@ -494,54 +1939,200 @@
     {
       "id": "opella-sanofi",
       "name": "Opella (Sanofi Consumer)",
-      "aliases": ["Chattem", "Sanofi", "Sanofi-Aventis"],
+      "aliases": [
+        "Chattem",
+        "Sanofi",
+        "Sanofi-Aventis"
+      ],
       "brands": [
-        { "name": "Allegra", "categories": ["otc-medicine"] },
-        { "name": "Xyzal", "categories": ["otc-medicine"] },
-        { "name": "Nasacort", "categories": ["otc-medicine"] },
-        { "name": "Gold Bond", "categories": ["skincare", "personal-care"] },
-        { "name": "Icy Hot", "categories": ["otc-medicine"] },
-        { "name": "Aspercreme", "categories": ["otc-medicine"] },
-        { "name": "Cortizone-10", "categories": ["otc-medicine", "skincare"] },
-        { "name": "Dulcolax", "categories": ["otc-medicine"] },
-        { "name": "Rolaids", "categories": ["otc-medicine"] },
-        { "name": "Kaopectate", "categories": ["otc-medicine"] },
-        { "name": "Unisom", "categories": ["otc-medicine"] },
-        { "name": "ACT", "categories": ["oral-care"] },
-        { "name": "Selsun Blue", "categories": ["hair-care"] }
+        {
+          "name": "Allegra",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Xyzal",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Nasacort",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Gold Bond",
+          "categories": [
+            "skincare",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Icy Hot",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Aspercreme",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Cortizone-10",
+          "categories": [
+            "otc-medicine",
+            "skincare"
+          ]
+        },
+        {
+          "name": "Dulcolax",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Rolaids",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Kaopectate",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Unisom",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "ACT",
+          "categories": [
+            "oral-care"
+          ]
+        },
+        {
+          "name": "Selsun Blue",
+          "categories": [
+            "hair-care"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 62000,
-        "pac_gop_usd": 98000,
-        "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Sanofi"
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [
+          "C00144345"
+        ],
+        "pac_dem_usd": 286000,
+        "pac_gop_usd": 614000,
+        "fox_last_seen": "2026-06-25",
+        "fox_show": "The FIVE (ad: Sanofi)",
+        "fec_url": "https://www.fec.gov/data/committee/C00144345/?cycle=2026"
       },
       "unscored_flags": []
     },
     {
       "id": "henkel",
       "name": "Henkel",
-      "aliases": ["Henkel Corporation", "Dial Corporation"],
+      "aliases": [
+        "Henkel Corporation",
+        "Dial Corporation"
+      ],
       "brands": [
-        { "name": "Dial", "categories": ["soap"] },
-        { "name": "Right Guard", "categories": ["personal-care"] },
-        { "name": "Dry Idea", "categories": ["personal-care"] },
-        { "name": "Tone", "categories": ["soap"] },
-        { "name": "Schwarzkopf", "categories": ["hair-care"] },
-        { "name": "Got2b", "categories": ["hair-care"] },
-        { "name": "SexyHair", "categories": ["hair-care"] },
-        { "name": "Joico", "categories": ["hair-care"] },
-        { "name": "Persil", "categories": ["household"] },
-        { "name": "All", "categories": ["household"] },
-        { "name": "Snuggle", "categories": ["household"] },
-        { "name": "Purex", "categories": ["household"] }
+        {
+          "name": "Dial",
+          "categories": [
+            "soap"
+          ]
+        },
+        {
+          "name": "Right Guard",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Dry Idea",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Tone",
+          "categories": [
+            "soap"
+          ]
+        },
+        {
+          "name": "Schwarzkopf",
+          "categories": [
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Got2b",
+          "categories": [
+            "hair-care"
+          ]
+        },
+        {
+          "name": "SexyHair",
+          "categories": [
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Joico",
+          "categories": [
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Persil",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "All",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Snuggle",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Purex",
+          "categories": [
+            "household"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
+        "fox_show": null,
         "fec_url": "https://www.fec.gov/data/committees/?q=Henkel"
       },
       "unscored_flags": []
@@ -549,78 +2140,283 @@
     {
       "id": "prestige-consumer",
       "name": "Prestige Consumer Healthcare",
-      "aliases": ["Medtech Products", "Prestige Brands", "C.B. Fleet"],
+      "aliases": [
+        "Medtech Products",
+        "Prestige Brands",
+        "C.B. Fleet"
+      ],
       "brands": [
-        { "name": "Clear Eyes", "categories": ["otc-medicine"] },
-        { "name": "TheraTears", "categories": ["otc-medicine"] },
-        { "name": "Dramamine", "categories": ["otc-medicine"] },
-        { "name": "Luden's", "categories": ["otc-medicine"] },
-        { "name": "Chloraseptic", "categories": ["otc-medicine"] },
-        { "name": "Compound W", "categories": ["otc-medicine"] },
-        { "name": "Summer's Eve", "categories": ["personal-care", "soap"] },
-        { "name": "Monistat", "categories": ["otc-medicine", "personal-care"] },
-        { "name": "Fleet", "categories": ["otc-medicine"] },
-        { "name": "Nix", "categories": ["otc-medicine", "hair-care"] },
-        { "name": "DenTek", "categories": ["oral-care"] },
-        { "name": "Efferdent", "categories": ["oral-care"] },
-        { "name": "Boudreaux's Butt Paste", "categories": ["skincare", "otc-medicine"] },
-        { "name": "Goody's", "categories": ["otc-medicine"] },
-        { "name": "BC Powder", "categories": ["otc-medicine"] },
-        { "name": "Debrox", "categories": ["otc-medicine"] },
-        { "name": "Dermoplast", "categories": ["otc-medicine"] },
-        { "name": "New-Skin", "categories": ["otc-medicine"] },
-        { "name": "Little Remedies", "categories": ["otc-medicine"] }
+        {
+          "name": "Clear Eyes",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "TheraTears",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Dramamine",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Luden's",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Chloraseptic",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Compound W",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Summer's Eve",
+          "categories": [
+            "personal-care",
+            "soap"
+          ]
+        },
+        {
+          "name": "Monistat",
+          "categories": [
+            "otc-medicine",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Fleet",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Nix",
+          "categories": [
+            "otc-medicine",
+            "hair-care"
+          ]
+        },
+        {
+          "name": "DenTek",
+          "categories": [
+            "oral-care"
+          ]
+        },
+        {
+          "name": "Efferdent",
+          "categories": [
+            "oral-care"
+          ]
+        },
+        {
+          "name": "Boudreaux's Butt Paste",
+          "categories": [
+            "skincare",
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Goody's",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "BC Powder",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Debrox",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Dermoplast",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "New-Skin",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Little Remedies",
+          "categories": [
+            "otc-medicine"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Prestige+Consumer"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Prestige%20Consumer%20Healthcare"
       },
       "unscored_flags": []
     },
     {
       "id": "perrigo",
       "name": "Perrigo Company",
-      "aliases": ["Perrigo", "L. Perrigo"],
+      "aliases": [
+        "Perrigo",
+        "L. Perrigo"
+      ],
       "brands": [
-        { "name": "Plackers", "categories": ["oral-care"] },
-        { "name": "Firefly", "categories": ["oral-care"] },
-        { "name": "Mederma", "categories": ["skincare", "otc-medicine"] },
-        { "name": "Compeed", "categories": ["personal-care", "otc-medicine"] },
-        { "name": "Opill", "categories": ["otc-medicine"] },
-        { "name": "Good Sense", "categories": ["otc-medicine"] },
-        { "name": "Prevacid", "categories": ["otc-medicine"] }
+        {
+          "name": "Plackers",
+          "categories": [
+            "oral-care"
+          ]
+        },
+        {
+          "name": "Firefly",
+          "categories": [
+            "oral-care"
+          ]
+        },
+        {
+          "name": "Mederma",
+          "categories": [
+            "skincare",
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Compeed",
+          "categories": [
+            "personal-care",
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Opill",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Good Sense",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Prevacid",
+          "categories": [
+            "otc-medicine"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 14000,
-        "pac_gop_usd": 24000,
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
+        "pac_dem_usd": 0,
+        "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Perrigo"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Perrigo%20Company"
       },
       "unscored_flags": []
     },
     {
       "id": "yellow-wood-pdc",
       "name": "Suave Brands / PDC Wellness (Yellow Wood Partners)",
-      "aliases": ["Suave Brands Company", "PDC Brands", "PDC Wellness", "Elida Beauty"],
+      "aliases": [
+        "Suave Brands Company",
+        "PDC Brands",
+        "PDC Wellness",
+        "Elida Beauty"
+      ],
       "brands": [
-        { "name": "Suave", "categories": ["hair-care", "soap", "skincare", "personal-care"] },
-        { "name": "ChapStick", "categories": ["skincare", "personal-care"] },
-        { "name": "Dr. Teal's", "categories": ["soap", "skincare", "personal-care"] },
-        { "name": "Cantu", "categories": ["hair-care"] },
-        { "name": "Bodycology", "categories": ["soap", "skincare"] },
-        { "name": "Q-tips", "categories": ["personal-care"] },
-        { "name": "Caress", "categories": ["soap"] }
+        {
+          "name": "Suave",
+          "categories": [
+            "hair-care",
+            "soap",
+            "skincare",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "ChapStick",
+          "categories": [
+            "skincare",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Dr. Teal's",
+          "categories": [
+            "soap",
+            "skincare",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Cantu",
+          "categories": [
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Bodycology",
+          "categories": [
+            "soap",
+            "skincare"
+          ]
+        },
+        {
+          "name": "Q-tips",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Caress",
+          "categories": [
+            "soap"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Yellow+Wood"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Suave%20Brands%20/%20PDC%20Wellness%20%28Yellow%20Wood%20Partners%29"
       },
       "unscored_flags": [
         {
@@ -632,25 +2428,88 @@
     {
       "id": "estee-lauder",
       "name": "The Estee Lauder Companies",
-      "aliases": ["Estee Lauder", "DECIEM"],
+      "aliases": [
+        "Estee Lauder",
+        "DECIEM"
+      ],
       "brands": [
-        { "name": "Clinique", "categories": ["skincare", "personal-care"] },
-        { "name": "The Ordinary", "categories": ["skincare", "hair-care"] },
-        { "name": "Aveda", "categories": ["hair-care", "skincare", "soap"] },
-        { "name": "Origins", "categories": ["skincare"] },
-        { "name": "MAC", "categories": ["personal-care"] },
-        { "name": "Bumble and bumble", "categories": ["hair-care"] },
-        { "name": "Dr. Jart+", "categories": ["skincare"] },
-        { "name": "Smashbox", "categories": ["personal-care"] },
-        { "name": "Too Faced", "categories": ["personal-care"] },
-        { "name": "Bobbi Brown", "categories": ["personal-care", "skincare"] }
+        {
+          "name": "Clinique",
+          "categories": [
+            "skincare",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "The Ordinary",
+          "categories": [
+            "skincare",
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Aveda",
+          "categories": [
+            "hair-care",
+            "skincare",
+            "soap"
+          ]
+        },
+        {
+          "name": "Origins",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "MAC",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Bumble and bumble",
+          "categories": [
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Dr. Jart+",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Smashbox",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Too Faced",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Bobbi Brown",
+          "categories": [
+            "personal-care",
+            "skincare"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 36000,
-        "pac_gop_usd": 42000,
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
+        "pac_dem_usd": 0,
+        "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Estee+Lauder"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=The%20Estee%20Lauder%20Companies"
       },
       "unscored_flags": [
         {
@@ -662,79 +2521,218 @@
     {
       "id": "elf-beauty",
       "name": "e.l.f. Beauty, Inc.",
-      "aliases": ["e.l.f.", "ELF Cosmetics"],
+      "aliases": [
+        "e.l.f.",
+        "ELF Cosmetics"
+      ],
       "brands": [
-        { "name": "e.l.f.", "categories": ["personal-care", "skincare"] },
-        { "name": "e.l.f. SKIN", "categories": ["skincare"] },
-        { "name": "Naturium", "categories": ["skincare", "soap"] },
-        { "name": "Well People", "categories": ["personal-care", "skincare"] },
-        { "name": "Keys Soulcare", "categories": ["skincare"] },
-        { "name": "Rhode", "categories": ["skincare", "personal-care"] }
+        {
+          "name": "e.l.f.",
+          "categories": [
+            "personal-care",
+            "skincare"
+          ]
+        },
+        {
+          "name": "e.l.f. SKIN",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Naturium",
+          "categories": [
+            "skincare",
+            "soap"
+          ]
+        },
+        {
+          "name": "Well People",
+          "categories": [
+            "personal-care",
+            "skincare"
+          ]
+        },
+        {
+          "name": "Keys Soulcare",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Rhode",
+          "categories": [
+            "skincare",
+            "personal-care"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=e.l.f.+Beauty"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=e.l.f.%20Beauty%2C%20Inc."
       },
       "unscored_flags": []
     },
     {
       "id": "coty",
       "name": "Coty Inc.",
-      "aliases": ["Coty"],
+      "aliases": [
+        "Coty"
+      ],
       "brands": [
-        { "name": "CoverGirl", "categories": ["personal-care"] },
-        { "name": "Sally Hansen", "categories": ["personal-care"] },
-        { "name": "Rimmel", "categories": ["personal-care"] },
-        { "name": "Philosophy", "categories": ["skincare", "soap"] }
+        {
+          "name": "CoverGirl",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Sally Hansen",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Rimmel",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Philosophy",
+          "categories": [
+            "skincare",
+            "soap"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Coty"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Coty%20Inc."
       },
       "unscored_flags": []
     },
     {
       "id": "shiseido",
       "name": "Shiseido Company",
-      "aliases": ["Shiseido Americas"],
+      "aliases": [
+        "Shiseido Americas"
+      ],
       "brands": [
-        { "name": "Shiseido", "categories": ["skincare", "personal-care"] },
-        { "name": "Drunk Elephant", "categories": ["skincare", "hair-care", "soap"] },
-        { "name": "NARS", "categories": ["personal-care"] },
-        { "name": "Anessa", "categories": ["skincare"] },
-        { "name": "Senka", "categories": ["skincare", "soap"] },
-        { "name": "Tsubaki", "categories": ["hair-care"] }
+        {
+          "name": "Shiseido",
+          "categories": [
+            "skincare",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Drunk Elephant",
+          "categories": [
+            "skincare",
+            "hair-care",
+            "soap"
+          ]
+        },
+        {
+          "name": "NARS",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Anessa",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Senka",
+          "categories": [
+            "skincare",
+            "soap"
+          ]
+        },
+        {
+          "name": "Tsubaki",
+          "categories": [
+            "hair-care"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Shiseido"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Shiseido%20Company"
       },
       "unscored_flags": []
     },
     {
       "id": "beiersdorf",
       "name": "Beiersdorf",
-      "aliases": ["Beiersdorf Inc"],
+      "aliases": [
+        "Beiersdorf Inc"
+      ],
       "brands": [
-        { "name": "Nivea", "categories": ["skincare", "soap"] },
-        { "name": "Eucerin", "categories": ["skincare"] },
-        { "name": "Aquaphor", "categories": ["skincare"] },
-        { "name": "Coppertone", "categories": ["skincare"] }
+        {
+          "name": "Nivea",
+          "categories": [
+            "skincare",
+            "soap"
+          ]
+        },
+        {
+          "name": "Eucerin",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Aquaphor",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Coppertone",
+          "categories": [
+            "skincare"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
+        "fox_show": null,
         "fec_url": "https://www.fec.gov/data/committees/?q=Beiersdorf"
       },
       "unscored_flags": []
@@ -742,16 +2740,35 @@
     {
       "id": "galderma",
       "name": "Galderma",
-      "aliases": ["Galderma Laboratories"],
+      "aliases": [
+        "Galderma Laboratories"
+      ],
       "brands": [
-        { "name": "Cetaphil", "categories": ["skincare", "soap"] },
-        { "name": "Differin", "categories": ["skincare", "otc-medicine"] }
+        {
+          "name": "Cetaphil",
+          "categories": [
+            "skincare",
+            "soap"
+          ]
+        },
+        {
+          "name": "Differin",
+          "categories": [
+            "skincare",
+            "otc-medicine"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
+        "fox_show": null,
         "fec_url": "https://www.fec.gov/data/committees/?q=Galderma"
       },
       "unscored_flags": []
@@ -759,111 +2776,349 @@
     {
       "id": "kao",
       "name": "Kao Corporation",
-      "aliases": ["Kao USA"],
+      "aliases": [
+        "Kao USA"
+      ],
       "brands": [
-        { "name": "Jergens", "categories": ["skincare"] },
-        { "name": "Biore", "categories": ["skincare"] },
-        { "name": "Curel", "categories": ["skincare"] },
-        { "name": "John Frieda", "categories": ["hair-care"] },
-        { "name": "Ban", "categories": ["personal-care"] }
+        {
+          "name": "Jergens",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Biore",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Curel",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "John Frieda",
+          "categories": [
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Ban",
+          "categories": [
+            "personal-care"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Kao"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Kao%20Corporation"
       },
       "unscored_flags": []
     },
     {
       "id": "edgewell",
       "name": "Edgewell Personal Care",
-      "aliases": ["Energizer Personal Care"],
+      "aliases": [
+        "Energizer Personal Care"
+      ],
       "brands": [
-        { "name": "Schick", "categories": ["personal-care"] },
-        { "name": "Skintimate", "categories": ["personal-care"] },
-        { "name": "Edge", "categories": ["personal-care"] },
-        { "name": "Cremo", "categories": ["personal-care", "soap", "hair-care"] },
-        { "name": "Bulldog", "categories": ["skincare", "personal-care"] },
-        { "name": "Banana Boat", "categories": ["skincare"] },
-        { "name": "Hawaiian Tropic", "categories": ["skincare"] },
-        { "name": "Playtex", "categories": ["personal-care"] },
-        { "name": "Carefree", "categories": ["personal-care"] },
-        { "name": "Stayfree", "categories": ["personal-care"] },
-        { "name": "Wet Ones", "categories": ["personal-care", "soap"] },
-        { "name": "Billie", "categories": ["personal-care"] },
-        { "name": "Jack Black", "categories": ["skincare", "personal-care"] }
+        {
+          "name": "Schick",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Skintimate",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Edge",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Cremo",
+          "categories": [
+            "personal-care",
+            "soap",
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Bulldog",
+          "categories": [
+            "skincare",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Banana Boat",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Hawaiian Tropic",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Playtex",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Carefree",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Stayfree",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Wet Ones",
+          "categories": [
+            "personal-care",
+            "soap"
+          ]
+        },
+        {
+          "name": "Billie",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Jack Black",
+          "categories": [
+            "skincare",
+            "personal-care"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 12000,
-        "pac_gop_usd": 29000,
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
+        "pac_dem_usd": 0,
+        "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Edgewell"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Edgewell%20Personal%20Care"
       },
       "unscored_flags": []
     },
     {
       "id": "mammoth-brands",
       "name": "Mammoth Brands (Harry's)",
-      "aliases": ["Harry's Inc", "Harry's"],
+      "aliases": [
+        "Harry's Inc",
+        "Harry's"
+      ],
       "brands": [
-        { "name": "Harry's", "categories": ["personal-care", "soap", "hair-care", "skincare"] },
-        { "name": "Flamingo", "categories": ["personal-care", "skincare"] },
-        { "name": "Lume", "categories": ["personal-care", "soap"] },
-        { "name": "Mando", "categories": ["personal-care", "soap"] }
+        {
+          "name": "Harry's",
+          "categories": [
+            "personal-care",
+            "soap",
+            "hair-care",
+            "skincare"
+          ]
+        },
+        {
+          "name": "Flamingo",
+          "categories": [
+            "personal-care",
+            "skincare"
+          ]
+        },
+        {
+          "name": "Lume",
+          "categories": [
+            "personal-care",
+            "soap"
+          ]
+        },
+        {
+          "name": "Mando",
+          "categories": [
+            "personal-care",
+            "soap"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
-        "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Harrys"
+        "fox_last_seen": "2025-07-11",
+        "fox_show": "Fox and Friends (ad: Mando)",
+        "fec_url": "https://www.fec.gov/data/committees/?q=Mammoth%20Brands%20%28Harry%27s%29"
       },
       "unscored_flags": []
     },
     {
       "id": "bausch-lomb",
       "name": "Bausch + Lomb",
-      "aliases": ["Bausch and Lomb", "Bausch Health"],
+      "aliases": [
+        "Bausch and Lomb",
+        "Bausch Health"
+      ],
       "brands": [
-        { "name": "Biotrue", "categories": ["otc-medicine", "personal-care"] },
-        { "name": "Renu", "categories": ["otc-medicine", "personal-care"] },
-        { "name": "Boston", "categories": ["otc-medicine", "personal-care"] },
-        { "name": "Lumify", "categories": ["otc-medicine"] },
-        { "name": "PreserVision", "categories": ["otc-medicine"] },
-        { "name": "Ocuvite", "categories": ["otc-medicine"] },
-        { "name": "Blink", "categories": ["otc-medicine"] },
-        { "name": "Soothe", "categories": ["otc-medicine"] },
-        { "name": "Alaway", "categories": ["otc-medicine"] }
+        {
+          "name": "Biotrue",
+          "categories": [
+            "otc-medicine",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Renu",
+          "categories": [
+            "otc-medicine",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Boston",
+          "categories": [
+            "otc-medicine",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Lumify",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "PreserVision",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Ocuvite",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Blink",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Soothe",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Alaway",
+          "categories": [
+            "otc-medicine"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 22000,
-        "pac_gop_usd": 38000,
-        "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Bausch"
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
+        "pac_dem_usd": 0,
+        "pac_gop_usd": 0,
+        "fox_last_seen": "2026-02-12",
+        "fox_show": "Jesse Watters Primetime (ad: Bausch and Lomb)",
+        "fec_url": "https://www.fec.gov/data/committees/?q=Bausch%20%2B%20Lomb"
       },
       "unscored_flags": []
     },
     {
       "id": "alcon",
       "name": "Alcon",
-      "aliases": ["Alcon Laboratories"],
+      "aliases": [
+        "Alcon Laboratories"
+      ],
       "brands": [
-        { "name": "Systane", "categories": ["otc-medicine"] },
-        { "name": "Opti-Free", "categories": ["otc-medicine", "personal-care"] },
-        { "name": "Clear Care", "categories": ["otc-medicine", "personal-care"] },
-        { "name": "Pataday", "categories": ["otc-medicine"] },
-        { "name": "Zaditor", "categories": ["otc-medicine"] },
-        { "name": "GenTeal", "categories": ["otc-medicine"] }
+        {
+          "name": "Systane",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Opti-Free",
+          "categories": [
+            "otc-medicine",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Clear Care",
+          "categories": [
+            "otc-medicine",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Pataday",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Zaditor",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "GenTeal",
+          "categories": [
+            "otc-medicine"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 18000,
-        "pac_gop_usd": 31000,
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
+        "pac_dem_usd": 0,
+        "pac_gop_usd": 0,
         "fox_last_seen": null,
+        "fox_show": null,
         "fec_url": "https://www.fec.gov/data/committees/?q=Alcon"
       },
       "unscored_flags": []
@@ -871,111 +3126,282 @@
     {
       "id": "abbvie",
       "name": "AbbVie Inc.",
-      "aliases": ["Allergan", "AbbVie"],
+      "aliases": [
+        "Allergan",
+        "AbbVie"
+      ],
       "brands": [
-        { "name": "Refresh", "categories": ["otc-medicine"] },
-        { "name": "Refresh Tears", "categories": ["otc-medicine"] },
-        { "name": "SkinMedica", "categories": ["skincare"] }
+        {
+          "name": "Refresh",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Refresh Tears",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "SkinMedica",
+          "categories": [
+            "skincare"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 195000,
-        "pac_gop_usd": 295000,
-        "fox_last_seen": "2026-11-15",
-        "fox_show": "Sample Seed Entry",
-        "fec_url": "https://www.fec.gov/data/committees/?q=AbbVie"
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [
+          "C00536573"
+        ],
+        "pac_dem_usd": 1014000,
+        "pac_gop_usd": 1096000,
+        "fox_last_seen": "2026-07-13",
+        "fox_show": "Fox and Friends (ad: AbbVie)",
+        "fec_url": "https://www.fec.gov/data/committee/C00536573/?cycle=2026"
       },
-      "unscored_flags": []
+      "unscored_flags": [
+        {
+          "auto": true,
+          "label": "Trade Group PACs",
+          "detail": "Corporate PAC gave $5,000 to industry trade association PACs (Chamber Of Commerce Of The United States Of America Pac (Us Chamber Pac)) in 2024–2026.",
+          "source_url": "https://www.fec.gov/data/committee/C00536573/?cycle=2026"
+        }
+      ]
     },
     {
       "id": "3m-solventum",
       "name": "3M / Solventum",
-      "aliases": ["3M", "Solventum"],
+      "aliases": [
+        "3M",
+        "Solventum"
+      ],
       "brands": [
-        { "name": "Nexcare", "categories": ["otc-medicine", "personal-care"] },
-        { "name": "Ace", "categories": ["otc-medicine", "personal-care"] },
-        { "name": "Futuro", "categories": ["otc-medicine", "personal-care"] },
-        { "name": "Scotch-Brite", "categories": ["household"] }
+        {
+          "name": "Nexcare",
+          "categories": [
+            "otc-medicine",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Ace",
+          "categories": [
+            "otc-medicine",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Futuro",
+          "categories": [
+            "otc-medicine",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Scotch-Brite",
+          "categories": [
+            "household"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 82000,
-        "pac_gop_usd": 112000,
-        "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=3M"
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [
+          "C00084475",
+          "C00906925"
+        ],
+        "pac_dem_usd": 210000,
+        "pac_gop_usd": 247710,
+        "fox_last_seen": "2022-07-12",
+        "fox_show": "The FIVE (ad: 3M)",
+        "fec_url": "https://www.fec.gov/data/committee/C00084475/?cycle=2026"
       },
       "unscored_flags": []
     },
     {
       "id": "rohto-mentholatum",
       "name": "Rohto Pharmaceutical (Mentholatum)",
-      "aliases": ["Mentholatum", "Rohto"],
+      "aliases": [
+        "Mentholatum",
+        "Rohto"
+      ],
       "brands": [
-        { "name": "Rohto", "categories": ["otc-medicine"] },
-        { "name": "OXY", "categories": ["skincare"] },
-        { "name": "Hada Labo", "categories": ["skincare"] },
-        { "name": "Softlips", "categories": ["skincare"] },
-        { "name": "Mentholatum", "categories": ["otc-medicine"] }
+        {
+          "name": "Rohto",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "OXY",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Hada Labo",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Softlips",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Mentholatum",
+          "categories": [
+            "otc-medicine"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Mentholatum"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Rohto%20Pharmaceutical%20%28Mentholatum%29"
       },
       "unscored_flags": []
     },
     {
       "id": "blistex",
       "name": "Blistex Inc.",
-      "aliases": ["Blistex"],
+      "aliases": [
+        "Blistex"
+      ],
       "brands": [
-        { "name": "Blistex", "categories": ["skincare", "personal-care"] },
-        { "name": "Stridex", "categories": ["skincare"] },
-        { "name": "Odor-Eaters", "categories": ["personal-care"] }
+        {
+          "name": "Blistex",
+          "categories": [
+            "skincare",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Stridex",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Odor-Eaters",
+          "categories": [
+            "personal-care"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Blistex"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Blistex%20Inc."
       },
       "unscored_flags": []
     },
     {
       "id": "carma-labs",
       "name": "Carma Laboratories",
-      "aliases": ["Carma"],
+      "aliases": [
+        "Carma"
+      ],
       "brands": [
-        { "name": "Carmex", "categories": ["skincare", "personal-care"] }
+        {
+          "name": "Carmex",
+          "categories": [
+            "skincare",
+            "personal-care"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Carma+Laboratories"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Carma%20Laboratories"
       },
       "unscored_flags": []
     },
     {
       "id": "revlon",
       "name": "Revlon",
-      "aliases": ["Revlon Consumer Products"],
+      "aliases": [
+        "Revlon Consumer Products"
+      ],
       "brands": [
-        { "name": "Revlon", "categories": ["personal-care", "hair-care"] },
-        { "name": "Almay", "categories": ["personal-care", "skincare"] },
-        { "name": "Mitchum", "categories": ["personal-care"] },
-        { "name": "American Crew", "categories": ["hair-care", "soap", "personal-care"] },
-        { "name": "Elizabeth Arden", "categories": ["skincare", "personal-care"] }
+        {
+          "name": "Revlon",
+          "categories": [
+            "personal-care",
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Almay",
+          "categories": [
+            "personal-care",
+            "skincare"
+          ]
+        },
+        {
+          "name": "Mitchum",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "American Crew",
+          "categories": [
+            "hair-care",
+            "soap",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Elizabeth Arden",
+          "categories": [
+            "skincare",
+            "personal-care"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
+        "fox_show": null,
         "fec_url": "https://www.fec.gov/data/committees/?q=Revlon"
       },
       "unscored_flags": []
@@ -983,135 +3409,357 @@
     {
       "id": "helen-of-troy",
       "name": "Helen of Troy Limited",
-      "aliases": ["Helen of Troy"],
+      "aliases": [
+        "Helen of Troy"
+      ],
       "brands": [
-        { "name": "Pert", "categories": ["hair-care"] },
-        { "name": "Sure", "categories": ["personal-care"] },
-        { "name": "Brut", "categories": ["personal-care"] },
-        { "name": "Drybar", "categories": ["hair-care"] },
-        { "name": "Curlsmith", "categories": ["hair-care"] }
+        {
+          "name": "Pert",
+          "categories": [
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Sure",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Brut",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Drybar",
+          "categories": [
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Curlsmith",
+          "categories": [
+            "hair-care"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Helen+of+Troy"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Helen%20of%20Troy%20Limited"
       },
       "unscored_flags": []
     },
     {
       "id": "nestle-health",
       "name": "Nestle Health Science",
-      "aliases": ["Nestle", "The Bountiful Company", "NBTY"],
+      "aliases": [
+        "Nestle",
+        "The Bountiful Company",
+        "NBTY"
+      ],
       "brands": [
-        { "name": "Nature's Bounty", "categories": ["otc-medicine"] },
-        { "name": "Solgar", "categories": ["otc-medicine"] },
-        { "name": "Osteo Bi-Flex", "categories": ["otc-medicine"] },
-        { "name": "Vital Proteins", "categories": ["otc-medicine"] },
-        { "name": "Nuun", "categories": ["otc-medicine"] },
-        { "name": "Garden of Life", "categories": ["otc-medicine"] },
-        { "name": "Sundown", "categories": ["otc-medicine"] },
-        { "name": "Ester-C", "categories": ["otc-medicine"] },
-        { "name": "San Pellegrino", "categories": ["soda"] },
-        { "name": "Perrier", "categories": ["soda"] }
+        {
+          "name": "Nature's Bounty",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Solgar",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Osteo Bi-Flex",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Vital Proteins",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Nuun",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Garden of Life",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Sundown",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Ester-C",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "San Pellegrino",
+          "categories": [
+            "soda"
+          ]
+        },
+        {
+          "name": "Perrier",
+          "categories": [
+            "soda"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 52000,
-        "pac_gop_usd": 94000,
-        "fox_last_seen": "2026-09-14",
-        "fox_show": "Sample Seed Entry",
-        "fec_url": "https://www.fec.gov/data/committees/?q=Nestle"
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
+        "pac_dem_usd": 0,
+        "pac_gop_usd": 0,
+        "fox_last_seen": "2026-01-06",
+        "fox_show": "America Reports (ad: Nestle)",
+        "fec_url": "https://www.fec.gov/data/committees/?q=Nestle%20Health%20Science"
       },
       "unscored_flags": []
     },
     {
       "id": "pharmavite",
       "name": "Otsuka Pharmaceutical (Pharmavite)",
-      "aliases": ["Pharmavite", "Otsuka"],
+      "aliases": [
+        "Pharmavite",
+        "Otsuka"
+      ],
       "brands": [
-        { "name": "Nature Made", "categories": ["otc-medicine"] },
-        { "name": "MegaFood", "categories": ["otc-medicine"] }
+        {
+          "name": "Nature Made",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "MegaFood",
+          "categories": [
+            "otc-medicine"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 28000,
-        "pac_gop_usd": 46000,
-        "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Otsuka"
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [
+          "C00410654"
+        ],
+        "pac_dem_usd": 36000,
+        "pac_gop_usd": 32000,
+        "fox_last_seen": "2026-01-15",
+        "fox_show": "Jesse Watters Primetime (ad: Nature Made)",
+        "fec_url": "https://www.fec.gov/data/committee/C00410654/?cycle=2026"
       },
-      "unscored_flags": []
+      "unscored_flags": [
+        {
+          "auto": true,
+          "label": "Trade Group PACs",
+          "detail": "Corporate PAC gave $25,000 to industry trade association PACs (Council For Responsible Nutrition Political Action Committee, National Association Of Chain Drug Stores, Inc. Political Action Committee) in 2024–2026.",
+          "source_url": "https://www.fec.gov/data/committee/C00410654/?cycle=2026"
+        }
+      ]
     },
     {
       "id": "hain-celestial",
       "name": "The Hain Celestial Group",
-      "aliases": ["Hain Celestial"],
+      "aliases": [
+        "Hain Celestial"
+      ],
       "brands": [
-        { "name": "Alba Botanica", "categories": ["skincare", "hair-care", "soap", "personal-care"] },
-        { "name": "Avalon Organics", "categories": ["hair-care", "skincare", "soap"] },
-        { "name": "Jason", "categories": ["oral-care", "soap", "hair-care", "personal-care"] },
-        { "name": "Live Clean", "categories": ["hair-care", "soap"] },
-        { "name": "Queen Helene", "categories": ["skincare"] },
-        { "name": "Terra", "categories": ["chips"] },
-        { "name": "Garden Veggie", "categories": ["chips"] }
+        {
+          "name": "Alba Botanica",
+          "categories": [
+            "skincare",
+            "hair-care",
+            "soap",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Avalon Organics",
+          "categories": [
+            "hair-care",
+            "skincare",
+            "soap"
+          ]
+        },
+        {
+          "name": "Jason",
+          "categories": [
+            "oral-care",
+            "soap",
+            "hair-care",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Live Clean",
+          "categories": [
+            "hair-care",
+            "soap"
+          ]
+        },
+        {
+          "name": "Queen Helene",
+          "categories": [
+            "skincare"
+          ]
+        },
+        {
+          "name": "Terra",
+          "categories": [
+            "chips"
+          ]
+        },
+        {
+          "name": "Garden Veggie",
+          "categories": [
+            "chips"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Hain+Celestial"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=The%20Hain%20Celestial%20Group"
       },
       "unscored_flags": []
     },
     {
       "id": "eos-products",
       "name": "eos Products",
-      "aliases": ["Evolution of Smooth"],
+      "aliases": [
+        "Evolution of Smooth"
+      ],
       "brands": [
-        { "name": "eos", "categories": ["skincare", "personal-care"] }
+        {
+          "name": "eos",
+          "categories": [
+            "skincare",
+            "personal-care"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=eos+Products"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=eos%20Products"
       },
       "unscored_flags": []
     },
     {
       "id": "naterra",
       "name": "Naterra International",
-      "aliases": ["Naterra"],
+      "aliases": [
+        "Naterra"
+      ],
       "brands": [
-        { "name": "Tree Hut", "categories": ["skincare", "soap"] },
-        { "name": "Baby Magic", "categories": ["soap", "skincare"] }
+        {
+          "name": "Tree Hut",
+          "categories": [
+            "skincare",
+            "soap"
+          ]
+        },
+        {
+          "name": "Baby Magic",
+          "categories": [
+            "soap",
+            "skincare"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Naterra"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Naterra%20International"
       },
       "unscored_flags": []
     },
     {
       "id": "boiron",
       "name": "Boiron",
-      "aliases": ["Boiron USA"],
+      "aliases": [
+        "Boiron USA"
+      ],
       "brands": [
-        { "name": "Oscillococcinum", "categories": ["otc-medicine"] },
-        { "name": "Arnicare", "categories": ["otc-medicine"] },
-        { "name": "Boiron", "categories": ["otc-medicine"] }
+        {
+          "name": "Oscillococcinum",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Arnicare",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Boiron",
+          "categories": [
+            "otc-medicine"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
+        "fox_show": null,
         "fec_url": "https://www.fec.gov/data/committees/?q=Boiron"
       },
       "unscored_flags": []
@@ -1119,67 +3767,221 @@
     {
       "id": "clorox",
       "name": "The Clorox Company",
-      "aliases": ["Clorox"],
+      "aliases": [
+        "Clorox"
+      ],
       "brands": [
-        { "name": "Clorox", "categories": ["household"] },
-        { "name": "Burt's Bees", "categories": ["skincare", "personal-care", "oral-care"] },
-        { "name": "Pine-Sol", "categories": ["household"] },
-        { "name": "Liquid-Plumr", "categories": ["household"] },
-        { "name": "Tilex", "categories": ["household"] },
-        { "name": "Formula 409", "categories": ["household"] },
-        { "name": "Glad", "categories": ["household"] },
-        { "name": "Brita", "categories": ["household"] }
+        {
+          "name": "Clorox",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Burt's Bees",
+          "categories": [
+            "skincare",
+            "personal-care",
+            "oral-care"
+          ]
+        },
+        {
+          "name": "Pine-Sol",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Liquid-Plumr",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Tilex",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Formula 409",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Glad",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Brita",
+          "categories": [
+            "household"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 48000,
-        "pac_gop_usd": 51000,
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [
+          "C00062224"
+        ],
+        "pac_dem_usd": 0,
+        "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Clorox"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committee/C00062224/?cycle=2026"
       },
       "unscored_flags": []
     },
     {
       "id": "sc-johnson",
       "name": "S.C. Johnson & Son",
-      "aliases": ["SC Johnson", "Method Products"],
+      "aliases": [
+        "SC Johnson",
+        "Method Products"
+      ],
       "brands": [
-        { "name": "Mrs. Meyer's", "categories": ["soap", "household"] },
-        { "name": "Method", "categories": ["soap", "household", "personal-care"] },
-        { "name": "Sun Bum", "categories": ["skincare", "hair-care"] },
-        { "name": "Baby Bum", "categories": ["skincare", "soap"] },
-        { "name": "Ecover", "categories": ["household"] },
-        { "name": "Windex", "categories": ["household"] },
-        { "name": "Scrubbing Bubbles", "categories": ["household"] },
-        { "name": "Glade", "categories": ["household"] },
-        { "name": "Ziploc", "categories": ["household"] },
-        { "name": "Drano", "categories": ["household"] },
-        { "name": "OFF!", "categories": ["personal-care"] },
-        { "name": "Raid", "categories": ["household"] },
-        { "name": "Pledge", "categories": ["household"] }
+        {
+          "name": "Mrs. Meyer's",
+          "categories": [
+            "soap",
+            "household"
+          ]
+        },
+        {
+          "name": "Method",
+          "categories": [
+            "soap",
+            "household",
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Sun Bum",
+          "categories": [
+            "skincare",
+            "hair-care"
+          ]
+        },
+        {
+          "name": "Baby Bum",
+          "categories": [
+            "skincare",
+            "soap"
+          ]
+        },
+        {
+          "name": "Ecover",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Windex",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Scrubbing Bubbles",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Glade",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Ziploc",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Drano",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "OFF!",
+          "categories": [
+            "personal-care"
+          ]
+        },
+        {
+          "name": "Raid",
+          "categories": [
+            "household"
+          ]
+        },
+        {
+          "name": "Pledge",
+          "categories": [
+            "household"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 35000,
-        "pac_gop_usd": 37000,
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [
+          "C00342246"
+        ],
+        "pac_dem_usd": 92000,
+        "pac_gop_usd": 182000,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=S+C+Johnson"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committee/C00342246/?cycle=2026"
       },
-      "unscored_flags": []
+      "unscored_flags": [
+        {
+          "auto": true,
+          "label": "Trade Group PACs",
+          "detail": "Corporate PAC gave $10,000 to industry trade association PACs (National Association Of Manufacturers Pac (Nam-Pac)) in 2024–2026.",
+          "source_url": "https://www.fec.gov/data/committee/C00342246/?cycle=2026"
+        }
+      ]
     },
     {
       "id": "dr-bronners",
       "name": "Dr. Bronner's Magic Soaps",
-      "aliases": ["All-One God Faith"],
+      "aliases": [
+        "All-One God Faith"
+      ],
       "brands": [
-        { "name": "Dr. Bronner's", "categories": ["soap", "personal-care", "oral-care", "skincare", "household"] }
+        {
+          "name": "Dr. Bronner's",
+          "categories": [
+            "soap",
+            "personal-care",
+            "oral-care",
+            "skincare",
+            "household"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Bronner"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Dr.%20Bronner%27s%20Magic%20Soaps"
       },
       "unscored_flags": [
         {
@@ -1191,16 +3993,32 @@
     {
       "id": "vanicream",
       "name": "Pharmaceutical Specialties, Inc.",
-      "aliases": ["PSI", "Vanicream"],
+      "aliases": [
+        "PSI",
+        "Vanicream"
+      ],
       "brands": [
-        { "name": "Vanicream", "categories": ["skincare", "soap", "hair-care", "personal-care"] }
+        {
+          "name": "Vanicream",
+          "categories": [
+            "skincare",
+            "soap",
+            "hair-care",
+            "personal-care"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Pharmaceutical+Specialties"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Pharmaceutical%20Specialties%2C%20Inc."
       },
       "unscored_flags": [
         {
@@ -1212,16 +4030,28 @@
     {
       "id": "genexa",
       "name": "Genexa Inc.",
-      "aliases": ["Genexa"],
+      "aliases": [
+        "Genexa"
+      ],
       "brands": [
-        { "name": "Genexa", "categories": ["otc-medicine"] }
+        {
+          "name": "Genexa",
+          "categories": [
+            "otc-medicine"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Genexa"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Genexa%20Inc."
       },
       "unscored_flags": [
         {
@@ -1233,32 +4063,62 @@
     {
       "id": "attitude",
       "name": "ATTITUDE Bio Spectra",
-      "aliases": ["Attitude Living"],
+      "aliases": [
+        "Attitude Living"
+      ],
       "brands": [
-        { "name": "ATTITUDE", "categories": ["hair-care", "soap", "skincare", "personal-care", "oral-care", "household"] }
+        {
+          "name": "ATTITUDE",
+          "categories": [
+            "hair-care",
+            "soap",
+            "skincare",
+            "personal-care",
+            "oral-care",
+            "household"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Attitude"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=ATTITUDE%20Bio%20Spectra"
       },
       "unscored_flags": []
     },
     {
       "id": "badger",
       "name": "W.S. Badger Company",
-      "aliases": ["Badger Balm"],
+      "aliases": [
+        "Badger Balm"
+      ],
       "brands": [
-        { "name": "Badger", "categories": ["skincare", "personal-care"] }
+        {
+          "name": "Badger",
+          "categories": [
+            "skincare",
+            "personal-care"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Badger"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=W.S.%20Badger%20Company"
       },
       "unscored_flags": [
         {
@@ -1272,13 +4132,24 @@
       "name": "Blueland",
       "aliases": [],
       "brands": [
-        { "name": "Blueland", "categories": ["soap", "household"] }
+        {
+          "name": "Blueland",
+          "categories": [
+            "soap",
+            "household"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
+        "fox_show": null,
         "fec_url": "https://www.fec.gov/data/committees/?q=Blueland"
       },
       "unscored_flags": []
@@ -1286,63 +4157,121 @@
     {
       "id": "honest-company",
       "name": "The Honest Company",
-      "aliases": ["Honest"],
+      "aliases": [
+        "Honest"
+      ],
       "brands": [
-        { "name": "Honest", "categories": ["soap", "skincare", "hair-care", "personal-care"] }
+        {
+          "name": "Honest",
+          "categories": [
+            "soap",
+            "skincare",
+            "hair-care",
+            "personal-care"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Honest+Company"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=The%20Honest%20Company"
       },
       "unscored_flags": []
     },
     {
       "id": "pacifica",
       "name": "Pacifica Beauty",
-      "aliases": ["Pacifica"],
+      "aliases": [
+        "Pacifica"
+      ],
       "brands": [
-        { "name": "Pacifica", "categories": ["skincare", "hair-care", "soap", "personal-care"] }
+        {
+          "name": "Pacifica",
+          "categories": [
+            "skincare",
+            "hair-care",
+            "soap",
+            "personal-care"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Pacifica+Beauty"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Pacifica%20Beauty"
       },
       "unscored_flags": []
     },
     {
       "id": "derma-e",
       "name": "DERMA E",
-      "aliases": ["Derma E"],
+      "aliases": [
+        "Derma E"
+      ],
       "brands": [
-        { "name": "DERMA E", "categories": ["skincare", "hair-care", "soap"] }
+        {
+          "name": "DERMA E",
+          "categories": [
+            "skincare",
+            "hair-care",
+            "soap"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Derma+E"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=DERMA%20E"
       },
       "unscored_flags": []
     },
     {
       "id": "acure",
       "name": "Acure",
-      "aliases": ["Better Planet Brands"],
+      "aliases": [
+        "Better Planet Brands"
+      ],
       "brands": [
-        { "name": "Acure", "categories": ["skincare", "hair-care", "soap"] }
+        {
+          "name": "Acure",
+          "categories": [
+            "skincare",
+            "hair-care",
+            "soap"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
+        "fox_show": null,
         "fec_url": "https://www.fec.gov/data/committees/?q=Acure"
       },
       "unscored_flags": []
@@ -1350,32 +4279,57 @@
     {
       "id": "davids-toothpaste",
       "name": "Davids Natural Toothpaste",
-      "aliases": ["Davids"],
+      "aliases": [
+        "Davids"
+      ],
       "brands": [
-        { "name": "Davids", "categories": ["oral-care"] }
+        {
+          "name": "Davids",
+          "categories": [
+            "oral-care"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Davids+Natural+Toothpaste"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Davids%20Natural%20Toothpaste"
       },
       "unscored_flags": []
     },
     {
       "id": "bite-toothpaste",
       "name": "Bite",
-      "aliases": ["Bite Toothpaste Bits"],
+      "aliases": [
+        "Bite Toothpaste Bits"
+      ],
       "brands": [
-        { "name": "Bite", "categories": ["oral-care", "personal-care"] }
+        {
+          "name": "Bite",
+          "categories": [
+            "oral-care",
+            "personal-care"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Bite+Toothpaste"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Bite"
       },
       "unscored_flags": []
     },
@@ -1384,14 +4338,25 @@
       "name": "Who Gives A Crap",
       "aliases": [],
       "brands": [
-        { "name": "Who Gives A Crap", "categories": ["personal-care", "household"] }
+        {
+          "name": "Who Gives A Crap",
+          "categories": [
+            "personal-care",
+            "household"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Who+Gives+A+Crap"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Who%20Gives%20A%20Crap"
       },
       "unscored_flags": [
         {
@@ -1403,16 +4368,29 @@
     {
       "id": "caboo",
       "name": "Caboo Products",
-      "aliases": ["Caboo"],
+      "aliases": [
+        "Caboo"
+      ],
       "brands": [
-        { "name": "Caboo", "categories": ["personal-care", "household"] }
+        {
+          "name": "Caboo",
+          "categories": [
+            "personal-care",
+            "household"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Caboo"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Caboo%20Products"
       },
       "unscored_flags": []
     },
@@ -1421,30 +4399,57 @@
       "name": "Every Man Jack",
       "aliases": [],
       "brands": [
-        { "name": "Every Man Jack", "categories": ["soap", "hair-care", "personal-care", "skincare"] }
+        {
+          "name": "Every Man Jack",
+          "categories": [
+            "soap",
+            "hair-care",
+            "personal-care",
+            "skincare"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Every+Man+Jack"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Every%20Man%20Jack"
       },
       "unscored_flags": []
     },
     {
       "id": "salt-and-stone",
       "name": "Salt & Stone",
-      "aliases": ["Salt and Stone"],
+      "aliases": [
+        "Salt and Stone"
+      ],
       "brands": [
-        { "name": "Salt & Stone", "categories": ["personal-care", "soap", "skincare"] }
+        {
+          "name": "Salt & Stone",
+          "categories": [
+            "personal-care",
+            "soap",
+            "skincare"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Salt+and+Stone"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Salt%20%26%20Stone"
       },
       "unscored_flags": []
     },
@@ -1453,13 +4458,26 @@
       "name": "Ethique",
       "aliases": [],
       "brands": [
-        { "name": "Ethique", "categories": ["hair-care", "soap", "skincare", "personal-care"] }
+        {
+          "name": "Ethique",
+          "categories": [
+            "hair-care",
+            "soap",
+            "skincare",
+            "personal-care"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
+        "fox_show": null,
         "fec_url": "https://www.fec.gov/data/committees/?q=Ethique"
       },
       "unscored_flags": []
@@ -1467,173 +4485,484 @@
     {
       "id": "trader-joes",
       "name": "Trader Joe's",
-      "aliases": ["Trader Joes"],
+      "aliases": [
+        "Trader Joes"
+      ],
       "brands": [
         {
           "name": "Trader Joe's",
-          "categories": ["soap", "skincare", "hair-care", "personal-care", "oral-care", "chips", "soda", "cereal", "pasta-sauce", "crackers", "coffee", "chocolate", "soup"]
+          "categories": [
+            "soap",
+            "skincare",
+            "hair-care",
+            "personal-care",
+            "oral-care",
+            "chips",
+            "soda",
+            "cereal",
+            "pasta-sauce",
+            "crackers",
+            "coffee",
+            "chocolate",
+            "soup"
+          ]
         }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Trader+Joes"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Trader%20Joe%27s"
       },
       "unscored_flags": []
     },
     {
       "id": "mondelez",
       "name": "Mondelez International",
-      "aliases": ["Mondelez", "Nabisco"],
+      "aliases": [
+        "Mondelez",
+        "Nabisco"
+      ],
       "brands": [
-        { "name": "Halls", "categories": ["otc-medicine"] },
-        { "name": "Oreo", "categories": ["crackers", "chocolate"] },
-        { "name": "Ritz", "categories": ["crackers"] },
-        { "name": "Triscuit", "categories": ["crackers"] },
-        { "name": "Wheat Thins", "categories": ["crackers"] },
-        { "name": "Clif Bar", "categories": ["cereal"] },
-        { "name": "Cadbury", "categories": ["chocolate"] },
-        { "name": "Toblerone", "categories": ["chocolate"] }
+        {
+          "name": "Halls",
+          "categories": [
+            "otc-medicine"
+          ]
+        },
+        {
+          "name": "Oreo",
+          "categories": [
+            "crackers",
+            "chocolate"
+          ]
+        },
+        {
+          "name": "Ritz",
+          "categories": [
+            "crackers"
+          ]
+        },
+        {
+          "name": "Triscuit",
+          "categories": [
+            "crackers"
+          ]
+        },
+        {
+          "name": "Wheat Thins",
+          "categories": [
+            "crackers"
+          ]
+        },
+        {
+          "name": "Clif Bar",
+          "categories": [
+            "cereal"
+          ]
+        },
+        {
+          "name": "Cadbury",
+          "categories": [
+            "chocolate"
+          ]
+        },
+        {
+          "name": "Toblerone",
+          "categories": [
+            "chocolate"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 64000,
-        "pac_gop_usd": 112000,
-        "fox_last_seen": "2026-10-09",
-        "fox_show": "Sample Seed Entry",
-        "fec_url": "https://www.fec.gov/data/committees/?q=Mondelez"
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [
+          "C00529073"
+        ],
+        "pac_dem_usd": 62500,
+        "pac_gop_usd": 73500,
+        "fox_last_seen": null,
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committee/C00529073/?cycle=2026"
       },
-      "unscored_flags": []
+      "unscored_flags": [
+        {
+          "auto": true,
+          "label": "Trade Group PACs",
+          "detail": "Corporate PAC gave $10,500 to industry trade association PACs (National Confectioners Association Of The United States, Inc. Political Action Committee (Candy Pac)) in 2024–2026.",
+          "source_url": "https://www.fec.gov/data/committee/C00529073/?cycle=2026"
+        }
+      ]
     },
     {
       "id": "pepsico",
       "name": "PepsiCo, Inc.",
-      "aliases": ["Frito-Lay", "Quaker"],
+      "aliases": [
+        "Frito-Lay",
+        "Quaker"
+      ],
       "brands": [
-        { "name": "Doritos", "categories": ["chips"] },
-        { "name": "Lay's", "categories": ["chips"] },
-        { "name": "Tostitos", "categories": ["chips"] },
-        { "name": "Pepsi", "categories": ["soda"] },
-        { "name": "Mountain Dew", "categories": ["soda"] },
-        { "name": "Quaker Oats", "categories": ["cereal"] },
-        { "name": "Sabra", "categories": ["chips"] }
+        {
+          "name": "Doritos",
+          "categories": [
+            "chips"
+          ]
+        },
+        {
+          "name": "Lay's",
+          "categories": [
+            "chips"
+          ]
+        },
+        {
+          "name": "Tostitos",
+          "categories": [
+            "chips"
+          ]
+        },
+        {
+          "name": "Pepsi",
+          "categories": [
+            "soda"
+          ]
+        },
+        {
+          "name": "Mountain Dew",
+          "categories": [
+            "soda"
+          ]
+        },
+        {
+          "name": "Quaker Oats",
+          "categories": [
+            "cereal"
+          ]
+        },
+        {
+          "name": "Sabra",
+          "categories": [
+            "chips"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 148000,
-        "pac_gop_usd": 152000,
-        "fox_last_seen": "2026-11-18",
-        "fox_show": "Sample Seed Entry",
-        "fec_url": "https://www.fec.gov/data/committees/?q=PepsiCo"
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [
+          "C00039321"
+        ],
+        "pac_dem_usd": 115265,
+        "pac_gop_usd": 120000,
+        "fox_last_seen": null,
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committee/C00039321/?cycle=2026"
       },
       "unscored_flags": [
         {
           "label": "Trade Group",
           "detail": "Member of major consumer packaged goods lobbying coalitions (starter placeholder)."
+        },
+        {
+          "auto": true,
+          "label": "Trade Group PACs",
+          "detail": "Corporate PAC gave $40,000 to industry trade association PACs (American Beverage Association Political Action Committee (Aka American Beverage Pac), Snack Food Association Political Action Committee (Snackpac)) in 2024–2026.",
+          "source_url": "https://www.fec.gov/data/committee/C00039321/?cycle=2026"
         }
       ]
     },
     {
       "id": "coca-cola",
       "name": "The Coca-Cola Company",
-      "aliases": ["Coca-Cola"],
+      "aliases": [
+        "Coca-Cola"
+      ],
       "brands": [
-        { "name": "Coca-Cola", "categories": ["soda"] },
-        { "name": "Sprite", "categories": ["soda"] },
-        { "name": "Simply", "categories": ["soda"] },
-        { "name": "Fairlife", "categories": ["dairy-alt"] }
+        {
+          "name": "Coca-Cola",
+          "categories": [
+            "soda"
+          ]
+        },
+        {
+          "name": "Sprite",
+          "categories": [
+            "soda"
+          ]
+        },
+        {
+          "name": "Simply",
+          "categories": [
+            "soda"
+          ]
+        },
+        {
+          "name": "Fairlife",
+          "categories": [
+            "dairy-alt"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 190000,
-        "pac_gop_usd": 205000,
-        "fox_last_seen": "2025-06-01",
-        "fec_url": "https://www.fec.gov/data/committees/?q=Coca-Cola"
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [
+          "C00347989",
+          "C00697961",
+          "C00012468"
+        ],
+        "pac_dem_usd": 136300,
+        "pac_gop_usd": 274500,
+        "fox_last_seen": null,
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committee/C00347989/?cycle=2026"
       },
-      "unscored_flags": []
+      "unscored_flags": [
+        {
+          "auto": true,
+          "label": "Trade Group PACs",
+          "detail": "Corporate PAC gave $20,000 to industry trade association PACs (American Beverage Association Political Action Committee (Aka American Beverage Pac)) in 2024–2026.",
+          "source_url": "https://www.fec.gov/data/committee/C00347989/?cycle=2026"
+        }
+      ]
     },
     {
       "id": "general-mills",
       "name": "General Mills, Inc.",
       "aliases": [],
       "brands": [
-        { "name": "Cheerios", "categories": ["cereal"] },
-        { "name": "Lucky Charms", "categories": ["cereal"] },
-        { "name": "Nature Valley", "categories": ["cereal"] },
-        { "name": "Annie's", "categories": ["crackers", "pasta-sauce"] },
-        { "name": "Progresso", "categories": ["soup"] },
-        { "name": "Haagen-Dazs", "categories": ["ice-cream"] }
+        {
+          "name": "Cheerios",
+          "categories": [
+            "cereal"
+          ]
+        },
+        {
+          "name": "Lucky Charms",
+          "categories": [
+            "cereal"
+          ]
+        },
+        {
+          "name": "Nature Valley",
+          "categories": [
+            "cereal"
+          ]
+        },
+        {
+          "name": "Annie's",
+          "categories": [
+            "crackers",
+            "pasta-sauce"
+          ]
+        },
+        {
+          "name": "Progresso",
+          "categories": [
+            "soup"
+          ]
+        },
+        {
+          "name": "Haagen-Dazs",
+          "categories": [
+            "ice-cream"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 92000,
-        "pac_gop_usd": 168000,
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [
+          "C00062646"
+        ],
+        "pac_dem_usd": 118000,
+        "pac_gop_usd": 148500,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=General+Mills"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committee/C00062646/?cycle=2026"
       },
       "unscored_flags": []
     },
     {
       "id": "kraft-heinz",
       "name": "The Kraft Heinz Company",
-      "aliases": ["Kraft"],
+      "aliases": [
+        "Kraft"
+      ],
       "brands": [
-        { "name": "Heinz", "categories": ["pasta-sauce"] },
-        { "name": "Classico", "categories": ["pasta-sauce"] },
-        { "name": "Kraft", "categories": ["crackers"] },
-        { "name": "Maxwell House", "categories": ["coffee"] }
+        {
+          "name": "Heinz",
+          "categories": [
+            "pasta-sauce"
+          ]
+        },
+        {
+          "name": "Classico",
+          "categories": [
+            "pasta-sauce"
+          ]
+        },
+        {
+          "name": "Kraft",
+          "categories": [
+            "crackers"
+          ]
+        },
+        {
+          "name": "Maxwell House",
+          "categories": [
+            "coffee"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 45000,
-        "pac_gop_usd": 110000,
-        "fox_last_seen": "2026-10-04",
-        "fox_show": "Sample Seed Entry",
-        "fec_url": "https://www.fec.gov/data/committees/?q=Kraft+Heinz"
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [
+          "C00077701"
+        ],
+        "pac_dem_usd": 121500,
+        "pac_gop_usd": 159000,
+        "fox_last_seen": "2022-10-05",
+        "fox_show": "Jesse Watters Primetime (ad: Kraft Heinz Company)",
+        "fec_url": "https://www.fec.gov/data/committee/C00077701/?cycle=2026"
       },
-      "unscored_flags": []
+      "unscored_flags": [
+        {
+          "auto": true,
+          "label": "Trade Group PACs",
+          "detail": "Corporate PAC gave $5,500 to industry trade association PACs (American Frozen Food Institute Political Action Committee (Frozen Food Pac), American Seed Trade Association Political Action Committee (Seed Pac)) in 2024–2026.",
+          "source_url": "https://www.fec.gov/data/committee/C00077701/?cycle=2026"
+        }
+      ]
     },
     {
       "id": "mars",
       "name": "Mars, Incorporated (incl. Kellanova)",
-      "aliases": ["Kellanova", "Kellogg"],
+      "aliases": [
+        "Kellanova",
+        "Kellogg"
+      ],
       "brands": [
-        { "name": "M&M's", "categories": ["chocolate"] },
-        { "name": "Snickers", "categories": ["chocolate"] },
-        { "name": "KIND", "categories": ["cereal"] },
-        { "name": "Cheez-It", "categories": ["crackers"] },
-        { "name": "Pringles", "categories": ["chips"] },
-        { "name": "Pop-Tarts", "categories": ["cereal"] }
+        {
+          "name": "M&M's",
+          "categories": [
+            "chocolate"
+          ]
+        },
+        {
+          "name": "Snickers",
+          "categories": [
+            "chocolate"
+          ]
+        },
+        {
+          "name": "KIND",
+          "categories": [
+            "cereal"
+          ]
+        },
+        {
+          "name": "Cheez-It",
+          "categories": [
+            "crackers"
+          ]
+        },
+        {
+          "name": "Pringles",
+          "categories": [
+            "chips"
+          ]
+        },
+        {
+          "name": "Pop-Tarts",
+          "categories": [
+            "cereal"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 61000,
-        "pac_gop_usd": 99000,
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [
+          "C00039552",
+          "C00845404"
+        ],
+        "pac_dem_usd": 93390,
+        "pac_gop_usd": 80500,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Mars"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committee/C00039552/?cycle=2026"
       },
       "unscored_flags": []
     },
     {
       "id": "campbells",
       "name": "The Campbell's Company",
-      "aliases": ["Campbell Soup"],
+      "aliases": [
+        "Campbell Soup"
+      ],
       "brands": [
-        { "name": "Campbell's", "categories": ["soup"] },
-        { "name": "Rao's", "categories": ["pasta-sauce"] },
-        { "name": "Goldfish", "categories": ["crackers"] },
-        { "name": "Kettle Brand", "categories": ["chips"] },
-        { "name": "Late July", "categories": ["chips"] }
+        {
+          "name": "Campbell's",
+          "categories": [
+            "soup"
+          ]
+        },
+        {
+          "name": "Rao's",
+          "categories": [
+            "pasta-sauce"
+          ]
+        },
+        {
+          "name": "Goldfish",
+          "categories": [
+            "crackers"
+          ]
+        },
+        {
+          "name": "Kettle Brand",
+          "categories": [
+            "chips"
+          ]
+        },
+        {
+          "name": "Late July",
+          "categories": [
+            "chips"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 52000,
-        "pac_gop_usd": 108000,
-        "fox_last_seen": "2026-12-01",
-        "fox_show": "Sample Seed Entry",
-        "fec_url": "https://www.fec.gov/data/committees/?q=Campbell+Soup"
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
+        "pac_dem_usd": 0,
+        "pac_gop_usd": 0,
+        "fox_last_seen": "2023-06-08",
+        "fox_show": "Special Report (ad: Goldfish Swim School)",
+        "fec_url": "https://www.fec.gov/data/committees/?q=The%20Campbell%27s%20Company"
       },
       "unscored_flags": []
     },
@@ -1642,33 +4971,63 @@
       "name": "Ben & Jerry's (Independent Board / Unilever)",
       "aliases": [],
       "brands": [
-        { "name": "Ben & Jerry's", "categories": ["ice-cream"] }
+        {
+          "name": "Ben & Jerry's",
+          "categories": [
+            "ice-cream"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 85000,
-        "pac_gop_usd": 12000,
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
+        "pac_dem_usd": 0,
+        "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Unilever"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Ben%20%26%20Jerry%27s%20%28Independent%20Board%20/%20Unilever%29"
       },
       "unscored_flags": []
     },
     {
       "id": "costco-kirkland",
       "name": "Costco Wholesale (Kirkland Signature)",
-      "aliases": ["Costco"],
+      "aliases": [
+        "Costco"
+      ],
       "brands": [
         {
           "name": "Kirkland Signature",
-          "categories": ["chips", "coffee", "pasta-sauce", "crackers", "chocolate", "otc-medicine", "personal-care", "household", "oral-care", "soap", "skincare", "hair-care"]
+          "categories": [
+            "chips",
+            "coffee",
+            "pasta-sauce",
+            "crackers",
+            "chocolate",
+            "otc-medicine",
+            "personal-care",
+            "household",
+            "oral-care",
+            "soap",
+            "skincare",
+            "hair-care"
+          ]
         }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
-        "pac_dem_usd": 165000,
-        "pac_gop_usd": 42000,
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
+        "pac_dem_usd": 0,
+        "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Costco"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Costco%20Wholesale%20%28Kirkland%20Signature%29"
       },
       "unscored_flags": []
     },
@@ -1677,14 +5036,26 @@
       "name": "Newman's Own, Inc.",
       "aliases": [],
       "brands": [
-        { "name": "Newman's Own", "categories": ["pasta-sauce", "chips", "crackers"] }
+        {
+          "name": "Newman's Own",
+          "categories": [
+            "pasta-sauce",
+            "chips",
+            "crackers"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Newmans+Own"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Newman%27s%20Own%2C%20Inc."
       },
       "unscored_flags": [
         {
@@ -1698,14 +5069,25 @@
       "name": "Oatly Group AB",
       "aliases": [],
       "brands": [
-        { "name": "Oatly", "categories": ["dairy-alt", "ice-cream"] }
+        {
+          "name": "Oatly",
+          "categories": [
+            "dairy-alt",
+            "ice-cream"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Oatly"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Oatly%20Group%20AB"
       },
       "unscored_flags": []
     },
@@ -1714,14 +5096,24 @@
       "name": "Spindrift Beverage Co.",
       "aliases": [],
       "brands": [
-        { "name": "Spindrift", "categories": ["soda"] }
+        {
+          "name": "Spindrift",
+          "categories": [
+            "soda"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Spindrift"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Spindrift%20Beverage%20Co."
       },
       "unscored_flags": []
     },
@@ -1730,15 +5122,30 @@
       "name": "Nature's Path Foods",
       "aliases": [],
       "brands": [
-        { "name": "Nature's Path", "categories": ["cereal"] },
-        { "name": "Que Pasa", "categories": ["chips"] }
+        {
+          "name": "Nature's Path",
+          "categories": [
+            "cereal"
+          ]
+        },
+        {
+          "name": "Que Pasa",
+          "categories": [
+            "chips"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Natures+Path"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Nature%27s%20Path%20Foods"
       },
       "unscored_flags": []
     },
@@ -1747,14 +5154,25 @@
       "name": "Amy's Kitchen, Inc.",
       "aliases": [],
       "brands": [
-        { "name": "Amy's", "categories": ["soup", "pasta-sauce"] }
+        {
+          "name": "Amy's",
+          "categories": [
+            "soup",
+            "pasta-sauce"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Amys+Kitchen"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Amy%27s%20Kitchen%2C%20Inc."
       },
       "unscored_flags": []
     },
@@ -1763,14 +5181,24 @@
       "name": "Tony's Chocolonely",
       "aliases": [],
       "brands": [
-        { "name": "Tony's Chocolonely", "categories": ["chocolate"] }
+        {
+          "name": "Tony's Chocolonely",
+          "categories": [
+            "chocolate"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Tonys+Chocolonely"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Tony%27s%20Chocolonely"
       },
       "unscored_flags": []
     },
@@ -1779,14 +5207,25 @@
       "name": "Equal Exchange Co-op",
       "aliases": [],
       "brands": [
-        { "name": "Equal Exchange", "categories": ["coffee", "chocolate"] }
+        {
+          "name": "Equal Exchange",
+          "categories": [
+            "coffee",
+            "chocolate"
+          ]
+        }
       ],
       "core_signals": {
-        "pac_cycles": ["2024", "2026"],
+        "pac_cycles": [
+          "2024",
+          "2026"
+        ],
+        "pac_committee_ids": [],
         "pac_dem_usd": 0,
         "pac_gop_usd": 0,
         "fox_last_seen": null,
-        "fec_url": "https://www.fec.gov/data/committees/?q=Equal+Exchange"
+        "fox_show": null,
+        "fec_url": "https://www.fec.gov/data/committees/?q=Equal%20Exchange%20Co-op"
       },
       "unscored_flags": [
         {
