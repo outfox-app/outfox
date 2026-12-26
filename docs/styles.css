@@ -60,6 +60,7 @@ body {
   height: 100%;
   object-fit: contain;
   display: block;
+  image-rendering: pixelated;
 }
 
 .app-header h1 {
