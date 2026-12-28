@@ -1,6 +1,6 @@
 {
   "is_starter_seed": false,
-  "updated_at": "2026-12-26",
+  "updated_at": "2026-12-28",
   "cycles": [
     "2024",
     "2026"
@@ -3569,20 +3569,21 @@
           "2026"
         ],
         "pac_committee_ids": [
+          "C00553834",
           "C00410654"
         ],
-        "pac_dem_usd": 36000,
-        "pac_gop_usd": 32000,
+        "pac_dem_usd": 183500,
+        "pac_gop_usd": 250000,
         "fox_last_seen": "2026-01-15",
         "fox_show": "Jesse Watters Primetime (ad: Nature Made)",
-        "fec_url": "https://www.fec.gov/data/committee/C00410654/?cycle=2026"
+        "fec_url": "https://www.fec.gov/data/committee/C00553834/?cycle=2026"
       },
       "unscored_flags": [
         {
           "auto": true,
           "label": "Trade Group PACs",
-          "detail": "Corporate PAC gave $25,000 to industry trade association PACs (Council For Responsible Nutrition Political Action Committee, National Association Of Chain Drug Stores, Inc. Political Action Committee) in 2024–2026.",
-          "source_url": "https://www.fec.gov/data/committee/C00410654/?cycle=2026"
+          "detail": "Corporate PAC gave $30,000 to industry trade association PACs (Council For Responsible Nutrition Political Action Committee, Healthcare Institute Of New Jersey (Hinj) Federal Pac Inc, National Association Of Chain Drug Stores, Inc. Political Action Committee) in 2024–2026.",
+          "source_url": "https://www.fec.gov/data/committee/C00553834/?cycle=2026"
         }
       ]
     },
